@@ -1,0 +1,30 @@
+# lingkungan Python & cache
+.venv-*/
+__pycache__/
+*.pyc
+desktop.ini
+
+# model besar (unduh ulang / kirim terpisah)
+fixed_trocr/
+models/
+*.pt
+*.safetensors
+*.bin
+
+# hasil antara pipeline (bisa dibuat ulang); simpan hanya yang dipakai pemeriksaan
+output/*
+!output/pass2/
+output/pass2/sheets.zip
+output/pass2/review_sebelum_*.html
+output_all/
+output_speaker/
+output_speaker_f/
+output_speaker_v/
+output_speaker_vt/
+output_vlm*/
+output_verify*/
+auto_name*/
+p3_check/
+characters/
+tail_probe_sheet.png
+output_check_claude/ch006_koreksi_claude.csv
