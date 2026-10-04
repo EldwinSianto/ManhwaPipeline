@@ -106,3 +106,21 @@ utama, sebelum masuk tahap text mining dan character profiling.
   ke 640; hasilnya akan jauh lebih jelek.
 - Crop yang tingginya di bawah 48px di-upscale dulu, karena model
   recognition dilatih pada tinggi 48. Tanpa ini, SFX kecil terbaca kacau.
+
+## Memeriksa label speaker per chapter (kartu gambar)
+
+`make_cards.py` membuat kartu gambar per bubble dari `output_speaker_vf/<chapter>.json`, supaya label
+speaker bisa diperiksa dengan melihat gambarnya:
+
+```bash
+python make_cards.py ch007            # hasil: cards/ch007_cards/sheet_NN.png (3 kartu per gambar)
+python make_cards.py ch007 --only-unnamed
+```
+
+Kotak BIRU = bubble yang dicek, HIJAU = speaker yang tertulis di JSON, MERAH = karakter lain hasil Magi
+(`noface` = wajah tidak terdeteksi). Header kartu: ID bubble, speaker di JSON `[sumber]`, teks.
+Perlu font Korea (Malgun Gothic di Windows, atau NanumGothic / Noto Sans CJK di Linux).
+
+Catatan: nama karakter di kotak berasal dari `output/pass2/names.json` (cluster wajah -> nama). Wajah cluster
+bisa dilihat di `output/pass2/sheets/` dan `output/pass2/review.html`. Usulan koreksi disimpan di
+`output_check_claude/chXXX_koreksi_claude.csv` dan WAJIB divalidasi manusia sebelum diterapkan ke JSON.
