@@ -39,8 +39,8 @@ def is_named(name):
     return bool(name) and not str(name).startswith("UNK")
 
 
-def build_card(panels, k, bubble, root, chapter, margin, width, fonts):
-    """Satu kartu untuk bubble di potongan k."""
+def build_card(panels, k, bubble, root, chapter, margin, width, fonts, label=None):
+    """Satu kartu untuk bubble di potongan k. label: fungsi opsional untuk mengubah teks nama di kotak."""
     layers, y, off = [], 0, 0
     for j in (k - 1, k, k + 1):
         if 0 <= j < len(panels):
@@ -70,6 +70,8 @@ def build_card(panels, k, bubble, root, chapter, margin, width, fonts):
             col = GREEN if is_json else RED
             d.rectangle([x1, a, x2, e], outline=col, width=6 if is_json else 3)
             name = str(c["name"]).replace("UNK_noface", "noface")
+            if label:
+                name = label(name)
             d.rectangle([x1, a, x1 + d.textlength(name, font=fonts[0]) + 8, a + 30], fill=col)
             d.text((x1 + 4, a), name, fill="white", font=fonts[0])
     if sb:   # speaker di JSON yang bukan kotak Magi (mis. di potongan lain): garis tipis hijau

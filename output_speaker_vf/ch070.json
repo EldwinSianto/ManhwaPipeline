@@ -1,0 +1,7506 @@
+{
+ "chapter": "ch070",
+ "panels": [
+  {
+   "panel": "panel_001.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_001_00",
+     "class": "dialog_bubble",
+     "box": [
+      102,
+      825,
+      413,
+      1007
+     ],
+     "det_confidence": 0.849,
+     "text": "저녁 맛있어?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "저녁",
+       "confidence": 1.0
+      },
+      {
+       "text": "맛있어?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      113,
+      907,
+      366,
+      1598
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_001_01",
+     "class": "dialog_bubble",
+     "box": [
+      319,
+      1474,
+      621,
+      1600
+     ],
+     "det_confidence": 0.866,
+     "text": "웅 오늘 갈비탕! 장 맛있어.",
+     "ocr_confidence": 0.927,
+     "raw_lines": [
+      {
+       "text": "웅오늘",
+       "confidence": 1.0
+      },
+      {
+       "text": "갈비탕!",
+       "confidence": 0.999
+      },
+      {
+       "text": "ㅆ",
+       "confidence": 0.997
+      },
+      {
+       "text": "마이어",
+       "confidence": 0.712
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      113,
+      907,
+      366,
+      1598
+     ],
+     "speaker_source": "magi_assoc+pass2",
+     "text_ocr_asli": "웅오늘 갈비탕! ㅆ 마이어",
+     "clean_sumber": "otomatis: balon terbelah batas potongan",
+     "gabung_dari": [
+      "ch070_panel_002_00"
+     ]
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      387,
+      947,
+      633,
+      1462
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      113,
+      907,
+      366,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_002.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_002_00",
+     "class": "dialog_bubble",
+     "box": [
+      318,
+      0,
+      620,
+      72
+     ],
+     "det_confidence": 0.767,
+     "text": "0 ㅈㅆ.",
+     "ocr_confidence": 0.866,
+     "raw_lines": [
+      {
+       "text": "0",
+       "confidence": 0.758
+      },
+      {
+       "text": "ㅈㅆ.",
+       "confidence": 0.974
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      332,
+      1059,
+      637,
+      1601
+     ],
+     "speaker_source": "magi_assoc+pass2",
+     "clean_status": "digabung",
+     "clean_ke": "ch070_panel_001_01"
+    },
+    {
+     "id": "ch070_panel_002_01",
+     "class": "dialog_bubble",
+     "box": [
+      103,
+      1293,
+      317,
+      1440
+     ],
+     "det_confidence": 0.797,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      332,
+      1059,
+      637,
+      1601
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      332,
+      1059,
+      637,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_003.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": []
+  },
+  {
+   "panel": "panel_004.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_004_00",
+     "class": "dialog_bubble",
+     "box": [
+      27,
+      769,
+      436,
+      1045
+     ],
+     "det_confidence": 0.867,
+     "text": "야, 근데 나 담배 냄새나지 않냐, 옷에서?",
+     "ocr_confidence": 0.98,
+     "raw_lines": [
+      {
+       "text": "야,",
+       "confidence": 0.999
+      },
+      {
+       "text": "근데",
+       "confidence": 1.0
+      },
+      {
+       "text": "나",
+       "confidence": 1.0
+      },
+      {
+       "text": "담배",
+       "confidence": 1.0
+      },
+      {
+       "text": "냄새나지",
+       "confidence": 1.0
+      },
+      {
+       "text": "않냐,",
+       "confidence": 0.858
+      },
+      {
+       "text": "옷에서?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      180,
+      1207,
+      337,
+      1597
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_004_01",
+     "class": "dialog_bubble",
+     "box": [
+      331,
+      1058,
+      659,
+      1246
+     ],
+     "det_confidence": 0.818,
+     "text": "응 쪼금 난다.",
+     "ocr_confidence": 0.937,
+     "raw_lines": [
+      {
+       "text": "응",
+       "confidence": 0.957
+      },
+      {
+       "text": "쪼금 난다.",
+       "confidence": 0.917
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      333,
+      1296,
+      481,
+      1601
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_004_02",
+     "class": "sfx",
+     "box": [
+      366,
+      1047,
+      469,
+      1125
+     ],
+     "det_confidence": 0.759,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      180,
+      1207,
+      337,
+      1597
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      333,
+      1296,
+      481,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_005.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_005_00",
+     "class": "dialog_bubble",
+     "box": [
+      144,
+      281,
+      536,
+      485
+     ],
+     "det_confidence": 0.837,
+     "text": "큰일 날뻔했네.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "큰일",
+       "confidence": 1.0
+      },
+      {
+       "text": "날뻔했네.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 3,
+     "speaker_box": [
+      240,
+      -5,
+      479,
+      262
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_005_01",
+     "class": "dialog_bubble",
+     "box": [
+      125,
+      999,
+      559,
+      1248
+     ],
+     "det_confidence": 0.875,
+     "text": "앞으론 옷 갈아입고 피던가 해야지.",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "앞으론",
+       "confidence": 0.999
+      },
+      {
+       "text": "옷",
+       "confidence": 1.0
+      },
+      {
+       "text": "갈아입고",
+       "confidence": 1.0
+      },
+      {
+       "text": "피던가",
+       "confidence": 1.0
+      },
+      {
+       "text": "해야지.",
+       "confidence": 0.996
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      176,
+      1297,
+      419,
+      1604
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      176,
+      1297,
+      419,
+      1604
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      234,
+      -6,
+      326,
+      193
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      405,
+      1349,
+      606,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      240,
+      -5,
+      479,
+      262
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      363,
+      -4,
+      476,
+      257
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_006.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_006_00",
+     "class": "dialog_bubble",
+     "box": [
+      140,
+      121,
+      540,
+      364
+     ],
+     "det_confidence": 0.873,
+     "text": "그냥 끊어~ 몸에 좋지도 않은거.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "그냥",
+       "confidence": 1.0
+      },
+      {
+       "text": "끊어~",
+       "confidence": 0.998
+      },
+      {
+       "text": "몸에",
+       "confidence": 1.0
+      },
+      {
+       "text": "좋지도",
+       "confidence": 1.0
+      },
+      {
+       "text": "않은거.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      175,
+      -5,
+      616,
+      78
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_006_01",
+     "class": "dialog_bubble",
+     "box": [
+      127,
+      850,
+      558,
+      1058
+     ],
+     "det_confidence": 0.863,
+     "text": "니가 핀 다음 끊어봐라 그게 쉽나.",
+     "ocr_confidence": 0.981,
+     "raw_lines": [
+      {
+       "text": "니가",
+       "confidence": 1.0
+      },
+      {
+       "text": "핀",
+       "confidence": 0.906
+      },
+      {
+       "text": "다음",
+       "confidence": 1.0
+      },
+      {
+       "text": "끊어봐라",
+       "confidence": 1.0
+      },
+      {
+       "text": "그게",
+       "confidence": 1.0
+      },
+      {
+       "text": "쉽나.",
+       "confidence": 0.982
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      175,
+      -5,
+      616,
+      78
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_006_02",
+     "class": "sfx",
+     "box": [
+      130,
+      1146,
+      231,
+      1233
+     ],
+     "det_confidence": 0.815,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      175,
+      -5,
+      616,
+      78
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      456,
+      -1,
+      611,
+      74
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_007.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_007_00",
+     "class": "sfx",
+     "box": [
+      58,
+      659,
+      265,
+      778
+     ],
+     "det_confidence": 0.869,
+     "text": "끼이익--",
+     "ocr_confidence": 0.993,
+     "raw_lines": [
+      {
+       "text": "끼이익--",
+       "confidence": 0.993
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ]
+  },
+  {
+   "panel": "panel_008.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": []
+  },
+  {
+   "panel": "panel_009.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_009_00",
+     "class": "sfx",
+     "box": [
+      379,
+      1498,
+      493,
+      1582
+     ],
+     "det_confidence": 0.718,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ]
+  },
+  {
+   "panel": "panel_010.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_010_00",
+     "class": "dialog_bubble",
+     "box": [
+      144,
+      530,
+      524,
+      755
+     ],
+     "det_confidence": 0.851,
+     "text": "..뭐야, 왜 또 들어오는..",
+     "ocr_confidence": 0.957,
+     "raw_lines": [
+      {
+       "text": "..뭐야,",
+       "confidence": 0.971
+      },
+      {
+       "text": "왜 또",
+       "confidence": 0.9
+      },
+      {
+       "text": "들어오는..",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      66,
+      -4,
+      392,
+      574
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      395,
+      -11,
+      589,
+      565
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      66,
+      -4,
+      392,
+      574
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_011.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_011_00",
+     "class": "sfx",
+     "box": [
+      348,
+      183,
+      618,
+      391
+     ],
+     "det_confidence": 0.733,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ]
+  },
+  {
+   "panel": "panel_012.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_012_00",
+     "class": "dialog_bubble",
+     "box": [
+      53,
+      511,
+      358,
+      693
+     ],
+     "det_confidence": 0.819,
+     "text": "아!!",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "아!!",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      74,
+      647,
+      636,
+      1418
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      74,
+      647,
+      636,
+      1418
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_013.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_013_00",
+     "class": "sfx",
+     "box": [
+      414,
+      893,
+      529,
+      984
+     ],
+     "det_confidence": 0.803,
+     "text": "투욱",
+     "ocr_confidence": 0.953,
+     "raw_lines": [
+      {
+       "text": "투욱",
+       "confidence": 0.953
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ]
+  },
+  {
+   "panel": "panel_014.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_014_00",
+     "class": "sfx",
+     "box": [
+      75,
+      178,
+      299,
+      286
+     ],
+     "det_confidence": 0.456,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_014_01",
+     "class": "sfx",
+     "box": [
+      79,
+      290,
+      315,
+      431
+     ],
+     "det_confidence": 0.799,
+     "text": "그",
+     "ocr_confidence": 0.868,
+     "raw_lines": [
+      {
+       "text": "그",
+       "confidence": 0.868
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ]
+  },
+  {
+   "panel": "panel_015.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_015_00",
+     "class": "dialog_bubble",
+     "box": [
+      208,
+      516,
+      467,
+      746
+     ],
+     "det_confidence": 0.815,
+     "text": "너.",
+     "ocr_confidence": 0.996,
+     "raw_lines": [
+      {
+       "text": "너.",
+       "confidence": 0.996
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      12,
+      836,
+      385,
+      1600
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      352,
+      837,
+      683,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      12,
+      836,
+      385,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_016.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_016_00",
+     "class": "dialog_bubble",
+     "box": [
+      149,
+      122,
+      535,
+      384
+     ],
+     "det_confidence": 0.847,
+     "text": "나랑 얘기 좀 하자?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "나랑",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘기",
+       "confidence": 1.0
+      },
+      {
+       "text": "좀",
+       "confidence": 1.0
+      },
+      {
+       "text": "하자?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      4,
+      -6,
+      216,
+      82
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_016_01",
+     "class": "narration_box",
+     "box": [
+      87,
+      1406,
+      585,
+      1501
+     ],
+     "det_confidence": 0.504,
+     "text": "한 학교에 여친이 둘이나 3",
+     "ocr_confidence": 0.969,
+     "raw_lines": [
+      {
+       "text": "한",
+       "confidence": 1.0
+      },
+      {
+       "text": "학교에",
+       "confidence": 1.0
+      },
+      {
+       "text": "여친이",
+       "confidence": 1.0
+      },
+      {
+       "text": "둘이나",
+       "confidence": 0.989
+      },
+      {
+       "text": "3",
+       "confidence": 0.855
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      4,
+      -6,
+      216,
+      82
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_017.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_017_00",
+     "class": "dialog_bubble",
+     "box": [
+      60,
+      868,
+      378,
+      1061
+     ],
+     "det_confidence": 0.858,
+     "text": "미, 미쳤나, 이ㅅㄲ가..",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "미,",
+       "confidence": 1.0
+      },
+      {
+       "text": "미쳤나,",
+       "confidence": 1.0
+      },
+      {
+       "text": "이ㅅㄲ가..",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      462,
+      1254,
+      683,
+      1595
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_017_01",
+     "class": "dialog_bubble",
+     "box": [
+      302,
+      1013,
+      634,
+      1235
+     ],
+     "det_confidence": 0.851,
+     "text": "눈에 뵈는게 없냐?",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "눈에",
+       "confidence": 1.0
+      },
+      {
+       "text": "뵈는게",
+       "confidence": 1.0
+      },
+      {
+       "text": "없냐?",
+       "confidence": 0.997
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      462,
+      1254,
+      683,
+      1595
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      359,
+      1347,
+      493,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      462,
+      1254,
+      683,
+      1595
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      15,
+      1301,
+      241,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      217,
+      1414,
+      349,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_018.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_018_00",
+     "class": "dialog_bubble",
+     "box": [
+      329,
+      80,
+      651,
+      189
+     ],
+     "det_confidence": 0.81,
+     "text": "없는데요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "없는데요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      12,
+      -8,
+      430,
+      82
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_018_01",
+     "class": "dialog_bubble",
+     "box": [
+      33,
+      618,
+      402,
+      844
+     ],
+     "det_confidence": 0.871,
+     "text": "막말로 형 잘나가요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "막말로",
+       "confidence": 1.0
+      },
+      {
+       "text": "형",
+       "confidence": 1.0
+      },
+      {
+       "text": "잘나가요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      407,
+      1237,
+      545,
+      1600
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_018_02",
+     "class": "dialog_bubble",
+     "box": [
+      249,
+      808,
+      649,
+      1081
+     ],
+     "det_confidence": 0.886,
+     "text": "솔직히 형 이름 여기서 한 번도 못 들어봤는데.",
+     "ocr_confidence": 0.991,
+     "raw_lines": [
+      {
+       "text": "솔직히",
+       "confidence": 1.0
+      },
+      {
+       "text": "형",
+       "confidence": 1.0
+      },
+      {
+       "text": "이름",
+       "confidence": 1.0
+      },
+      {
+       "text": "여기서",
+       "confidence": 1.0
+      },
+      {
+       "text": "한",
+       "confidence": 1.0
+      },
+      {
+       "text": "번도",
+       "confidence": 1.0
+      },
+      {
+       "text": "못",
+       "confidence": 1.0
+      },
+      {
+       "text": "들어봤는데.",
+       "confidence": 0.925
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      407,
+      1237,
+      545,
+      1600
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      12,
+      -8,
+      430,
+      82
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      139,
+      1223,
+      303,
+      1596
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      407,
+      1237,
+      545,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      13,
+      -6,
+      231,
+      80
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_019.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_019_00",
+     "class": "dialog_bubble",
+     "box": [
+      207,
+      165,
+      475,
+      369
+     ],
+     "det_confidence": 0.814,
+     "text": "!",
+     "ocr_confidence": 0.946,
+     "raw_lines": [
+      {
+       "text": "!",
+       "confidence": 0.946
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      208,
+      -8,
+      307,
+      162
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_019_01",
+     "class": "dialog_bubble",
+     "box": [
+      40,
+      765,
+      443,
+      978
+     ],
+     "det_confidence": 0.812,
+     "text": "물어보잖아요.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "물어보잖아요.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      206,
+      1164,
+      561,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_019_02",
+     "class": "dialog_bubble",
+     "box": [
+      275,
+      974,
+      636,
+      1164
+     ],
+     "det_confidence": 0.831,
+     "text": "제가 말한 거면",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "제가",
+       "confidence": 1.0
+      },
+      {
+       "text": "말한",
+       "confidence": 1.0
+      },
+      {
+       "text": "거면",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      206,
+      1164,
+      561,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_019_03",
+     "class": "sfx",
+     "box": [
+      73,
+      1475,
+      240,
+      1586
+     ],
+     "det_confidence": 0.865,
+     "text": "후우우-",
+     "ocr_confidence": 0.994,
+     "raw_lines": [
+      {
+       "text": "후우우-",
+       "confidence": 0.994
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      208,
+      -8,
+      307,
+      162
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      419,
+      -6,
+      505,
+      163
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      206,
+      1164,
+      561,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_020.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_020_00",
+     "class": "dialog_bubble",
+     "box": [
+      70,
+      425,
+      310,
+      592
+     ],
+     "det_confidence": 0.801,
+     "text": "어쩔..",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "어쩔..",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      206,
+      711,
+      634,
+      1216
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_020_01",
+     "class": "dialog_bubble",
+     "box": [
+      383,
+      572,
+      604,
+      757
+     ],
+     "det_confidence": 0.813,
+     "text": "거..",
+     "ocr_confidence": 0.996,
+     "raw_lines": [
+      {
+       "text": "거..",
+       "confidence": 0.996
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      206,
+      711,
+      634,
+      1216
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_020_02",
+     "class": "sfx",
+     "box": [
+      511,
+      921,
+      605,
+      999
+     ],
+     "det_confidence": 0.745,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_020_03",
+     "class": "dialog_bubble",
+     "box": [
+      53,
+      1206,
+      300,
+      1333
+     ],
+     "det_confidence": 0.454,
+     "text": "나..",
+     "ocr_confidence": 0.949,
+     "raw_lines": [
+      {
+       "text": "나..",
+       "confidence": 0.949
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      206,
+      711,
+      634,
+      1216
+     ],
+     "speaker_source": "magi_assoc+pass2",
+     "text_ocr_asli": "나..",
+     "clean_sumber": "otomatis: deteksi dobel",
+     "gabung_dari": [
+      "ch070_panel_020_04"
+     ]
+    },
+    {
+     "id": "ch070_panel_020_04",
+     "class": "dialog_bubble",
+     "box": [
+      57,
+      1136,
+      300,
+      1333
+     ],
+     "det_confidence": 0.802,
+     "text": "나..",
+     "ocr_confidence": 0.848,
+     "raw_lines": [
+      {
+       "text": "나..",
+       "confidence": 0.848
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc",
+     "clean_status": "duplikat",
+     "clean_ke": "ch070_panel_020_03"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      183,
+      -4,
+      637,
+      67
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      206,
+      711,
+      634,
+      1216
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_021.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_021_00",
+     "class": "narration_box",
+     "box": [
+      211,
+      819,
+      483,
+      895
+     ],
+     "det_confidence": 0.759,
+     "text": "삐가리 돈다..",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "삐가리",
+       "confidence": 1.0
+      },
+      {
+       "text": "돈다..",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ]
+  },
+  {
+   "panel": "panel_022.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_022_00",
+     "class": "narration_box",
+     "box": [
+      140,
+      37,
+      540,
+      119
+     ],
+     "det_confidence": 0.813,
+     "text": "간만의 흡연으로 인한 두통",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "간만의",
+       "confidence": 1.0
+      },
+      {
+       "text": "흡연으로",
+       "confidence": 0.999
+      },
+      {
+       "text": "인한 두통",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_022_01",
+     "class": "sfx",
+     "box": [
+      184,
+      1277,
+      391,
+      1502
+     ],
+     "det_confidence": 0.909,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ]
+  },
+  {
+   "panel": "panel_023.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_023_00",
+     "class": "sfx",
+     "box": [
+      79,
+      710,
+      178,
+      800
+     ],
+     "det_confidence": 0.793,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_023_01",
+     "class": "dialog_bubble",
+     "box": [
+      345,
+      563,
+      635,
+      772
+     ],
+     "det_confidence": 0.83,
+     "text": "돌았나, 이게..",
+     "ocr_confidence": 0.998,
+     "raw_lines": [
+      {
+       "text": "돌았나,",
+       "confidence": 0.997
+      },
+      {
+       "text": "이게..",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      315,
+      777,
+      527,
+      1054
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_023_02",
+     "class": "dialog_bubble",
+     "box": [
+      88,
+      1477,
+      373,
+      1600
+     ],
+     "det_confidence": 0.851,
+     "text": "하....",
+     "ocr_confidence": 0.947,
+     "raw_lines": [
+      {
+       "text": "하....",
+       "confidence": 0.947
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      73,
+      717,
+      374,
+      1051
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      315,
+      777,
+      527,
+      1054
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      73,
+      717,
+      374,
+      1051
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      496,
+      860,
+      636,
+      1054
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      132,
+      -6,
+      514,
+      163
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_024.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_024_00",
+     "class": "dialog_bubble",
+     "box": [
+      90,
+      0,
+      362,
+      70
+     ],
+     "det_confidence": 0.703,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_024_01",
+     "class": "dialog_bubble",
+     "box": [
+      217,
+      31,
+      618,
+      268
+     ],
+     "det_confidence": 0.85,
+     "text": "하지 말라고!!",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "하지",
+       "confidence": 1.0
+      },
+      {
+       "text": "말라고!!",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      353,
+      376,
+      599,
+      1012
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_024_02",
+     "class": "sfx",
+     "box": [
+      414,
+      744,
+      622,
+      960
+     ],
+     "det_confidence": 0.782,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      353,
+      376,
+      599,
+      1012
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      117,
+      411,
+      400,
+      1025
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_025.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_025_00",
+     "class": "dialog_bubble",
+     "box": [
+      386,
+      289,
+      569,
+      457
+     ],
+     "det_confidence": 0.785,
+     "text": "헛!!",
+     "ocr_confidence": 0.998,
+     "raw_lines": [
+      {
+       "text": "헛!!",
+       "confidence": 0.998
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      257,
+      482,
+      393,
+      1010
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_025_01",
+     "class": "sfx",
+     "box": [
+      375,
+      626,
+      480,
+      717
+     ],
+     "det_confidence": 0.807,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_025_02",
+     "class": "dialog_bubble",
+     "box": [
+      234,
+      1005,
+      506,
+      1161
+     ],
+     "det_confidence": 0.846,
+     "text": "죄.. 죄송..",
+     "ocr_confidence": 0.994,
+     "raw_lines": [
+      {
+       "text": "죄..",
+       "confidence": 0.997
+      },
+      {
+       "text": "죄송..",
+       "confidence": 0.991
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      257,
+      482,
+      393,
+      1010
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      524,
+      721,
+      614,
+      973
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      369,
+      491,
+      452,
+      952
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      257,
+      482,
+      393,
+      1010
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      415,
+      727,
+      526,
+      983
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      66,
+      323,
+      228,
+      1027
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_026.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_026_00",
+     "class": "dialog_bubble",
+     "box": [
+      238,
+      200,
+      605,
+      444
+     ],
+     "det_confidence": 0.88,
+     "text": "위 이.. 이 쉐키가!!",
+     "ocr_confidence": 0.894,
+     "raw_lines": [
+      {
+       "text": "위",
+       "confidence": 0.659
+      },
+      {
+       "text": "이..",
+       "confidence": 0.988
+      },
+      {
+       "text": "이",
+       "confidence": 1.0
+      },
+      {
+       "text": "쉐키가!!",
+       "confidence": 0.928
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_026_01",
+     "class": "sfx",
+     "box": [
+      409,
+      860,
+      619,
+      1082
+     ],
+     "det_confidence": 0.436,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      396,
+      606,
+      634,
+      1117
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      66,
+      433,
+      415,
+      1120
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      292,
+      654,
+      447,
+      1118
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_027.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_027_00",
+     "class": "dialog_bubble",
+     "box": [
+      422,
+      304,
+      624,
+      451
+     ],
+     "det_confidence": 0.803,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      441,
+      463,
+      481,
+      622
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_027_01",
+     "class": "sfx",
+     "box": [
+      100,
+      428,
+      206,
+      525
+     ],
+     "det_confidence": 0.802,
+     "text": "털썩",
+     "ocr_confidence": 0.981,
+     "raw_lines": [
+      {
+       "text": "털썩",
+       "confidence": 0.981
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_027_02",
+     "class": "narration_box",
+     "box": [
+      239,
+      1539,
+      453,
+      1599
+     ],
+     "det_confidence": 0.527,
+     "text": "개판이다..",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "개판이다..",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      266,
+      356,
+      297,
+      493
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      441,
+      463,
+      481,
+      622
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      218,
+      448,
+      263,
+      575
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      313,
+      373,
+      365,
+      497
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      283,
+      462,
+      349,
+      653
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      215,
+      299,
+      263,
+      488
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_028.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_028_00",
+     "class": "narration_box",
+     "box": [
+      184,
+      468,
+      498,
+      593
+     ],
+     "det_confidence": 0.465,
+     "text": "다른 학교라지만 형들이랑 이런..!!",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "다른",
+       "confidence": 1.0
+      },
+      {
+       "text": "학교라지만",
+       "confidence": 1.0
+      },
+      {
+       "text": "형들이랑",
+       "confidence": 1.0
+      },
+      {
+       "text": "이런..!!",
+       "confidence": 0.995
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "text_ocr_asli": "다른 학교라지만 형들이랑 이런..!!",
+     "clean_sumber": "otomatis: deteksi dobel",
+     "gabung_dari": [
+      "ch070_panel_028_01",
+      "ch070_panel_028_02"
+     ]
+    },
+    {
+     "id": "ch070_panel_028_01",
+     "class": "narration_box",
+     "box": [
+      188,
+      524,
+      494,
+      590
+     ],
+     "det_confidence": 0.524,
+     "text": "형들이랑 이런..!!",
+     "ocr_confidence": 0.994,
+     "raw_lines": [
+      {
+       "text": "형들이랑",
+       "confidence": 1.0
+      },
+      {
+       "text": "이런..!!",
+       "confidence": 0.987
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "clean_status": "duplikat",
+     "clean_ke": "ch070_panel_028_00"
+    },
+    {
+     "id": "ch070_panel_028_02",
+     "class": "narration_box",
+     "box": [
+      196,
+      467,
+      491,
+      525
+     ],
+     "det_confidence": 0.484,
+     "text": "다른 학교라지만",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "다른",
+       "confidence": 1.0
+      },
+      {
+       "text": "학교라지만",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "clean_status": "duplikat",
+     "clean_ke": "ch070_panel_028_00"
+    },
+    {
+     "id": "ch070_panel_028_03",
+     "class": "dialog_bubble",
+     "box": [
+      123,
+      1533,
+      544,
+      1600
+     ],
+     "det_confidence": 0.758,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      188,
+      55,
+      510,
+      451
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      171,
+      1535,
+      526,
+      1603
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_029.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_029_00",
+     "class": "dialog_bubble",
+     "box": [
+      123,
+      0,
+      562,
+      179
+     ],
+     "det_confidence": 0.8,
+     "text": "왜 우리 학교까지 찾아와서 이러는 건데요.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "왜",
+       "confidence": 1.0
+      },
+      {
+       "text": "우리",
+       "confidence": 1.0
+      },
+      {
+       "text": "학교까지",
+       "confidence": 1.0
+      },
+      {
+       "text": "찾아와서",
+       "confidence": 1.0
+      },
+      {
+       "text": "이러는",
+       "confidence": 1.0
+      },
+      {
+       "text": "건데요.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      118,
+      293,
+      616,
+      998
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_029_01",
+     "class": "dialog_bubble",
+     "box": [
+      172,
+      876,
+      518,
+      1093
+     ],
+     "det_confidence": 0.845,
+     "text": "뭘 위해서?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "뭘",
+       "confidence": 1.0
+      },
+      {
+       "text": "위해서?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      118,
+      293,
+      616,
+      998
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      118,
+      293,
+      616,
+      998
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_030.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_030_00",
+     "class": "dialog_bubble",
+     "box": [
+      120,
+      91,
+      569,
+      331
+     ],
+     "det_confidence": 0.86,
+     "text": "누가 얘기했든 그게 뭐가 중요한데.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "누가",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘기했든",
+       "confidence": 1.0
+      },
+      {
+       "text": "그게",
+       "confidence": 1.0
+      },
+      {
+       "text": "뭐가",
+       "confidence": 1.0
+      },
+      {
+       "text": "중요한데.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      246,
+      466,
+      546,
+      916
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_030_01",
+     "class": "dialog_bubble",
+     "box": [
+      138,
+      1006,
+      541,
+      1246
+     ],
+     "det_confidence": 0.88,
+     "text": "형이 바람핀게 잘못 아녜요?",
+     "ocr_confidence": 0.997,
+     "raw_lines": [
+      {
+       "text": "형이",
+       "confidence": 1.0
+      },
+      {
+       "text": "바람핀게",
+       "confidence": 0.988
+      },
+      {
+       "text": "잘못",
+       "confidence": 1.0
+      },
+      {
+       "text": "아녜요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      246,
+      466,
+      546,
+      916
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      504,
+      436,
+      688,
+      843
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      11,
+      423,
+      311,
+      935
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      246,
+      466,
+      546,
+      916
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_031.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_031_00",
+     "class": "dialog_bubble",
+     "box": [
+      104,
+      106,
+      574,
+      385
+     ],
+     "det_confidence": 0.85,
+     "text": "이리나 그 등신이 형 ㅈㄴ 좋아했던 건 알아요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "이리나 그",
+       "confidence": 1.0
+      },
+      {
+       "text": "등신이",
+       "confidence": 0.999
+      },
+      {
+       "text": "형",
+       "confidence": 1.0
+      },
+      {
+       "text": "ㅈㄴ",
+       "confidence": 1.0
+      },
+      {
+       "text": "좋아했던",
+       "confidence": 1.0
+      },
+      {
+       "text": "건",
+       "confidence": 0.999
+      },
+      {
+       "text": "알아요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      65,
+      422,
+      490,
+      1165
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_031_01",
+     "class": "dialog_bubble",
+     "box": [
+      390,
+      967,
+      636,
+      1159
+     ],
+     "det_confidence": 0.744,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      65,
+      422,
+      490,
+      1165
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      65,
+      422,
+      490,
+      1165
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_032.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_032_00",
+     "class": "dialog_bubble",
+     "box": [
+      102,
+      237,
+      600,
+      533
+     ],
+     "det_confidence": 0.862,
+     "text": "맨날 형 얘기만 늘어놔서 듣기 싫을 정도였거든요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "맨날",
+       "confidence": 1.0
+      },
+      {
+       "text": "형",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘기만",
+       "confidence": 1.0
+      },
+      {
+       "text": "늘어놔서",
+       "confidence": 1.0
+      },
+      {
+       "text": "듣기",
+       "confidence": 1.0
+      },
+      {
+       "text": "싫을",
+       "confidence": 1.0
+      },
+      {
+       "text": "정도였거든요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      182,
+      704,
+      634,
+      1411
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_032_01",
+     "class": "dialog_bubble",
+     "box": [
+      99,
+      1484,
+      590,
+      1600
+     ],
+     "det_confidence": 0.823,
+     "text": "ㅅㅂ 자기 놔두고 바람 피는줄도 모르고.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "ㅅㅂ",
+       "confidence": 1.0
+      },
+      {
+       "text": "자기",
+       "confidence": 1.0
+      },
+      {
+       "text": "놔두고",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      182,
+      704,
+      634,
+      1411
+     ],
+     "speaker_source": "magi_assoc+pass2",
+     "text_ocr_asli": "ㅅㅂ 자기 놔두고",
+     "clean_sumber": "otomatis: balon terbelah batas potongan",
+     "gabung_dari": [
+      "ch070_panel_033_00"
+     ]
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      182,
+      704,
+      634,
+      1411
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_033.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_033_00",
+     "class": "dialog_bubble",
+     "box": [
+      95,
+      0,
+      582,
+      129
+     ],
+     "det_confidence": 0.83,
+     "text": "바람 피는줄도 모르고.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "바람",
+       "confidence": 1.0
+      },
+      {
+       "text": "피는줄도",
+       "confidence": 1.0
+      },
+      {
+       "text": "모르고.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc",
+     "clean_status": "digabung",
+     "clean_ke": "ch070_panel_032_01"
+    },
+    {
+     "id": "ch070_panel_033_01",
+     "class": "dialog_bubble",
+     "box": [
+      102,
+      1281,
+      574,
+      1585
+     ],
+     "det_confidence": 0.858,
+     "text": "원인이 형한테 있는데 왜 우리한테 난리예요.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "원인이",
+       "confidence": 1.0
+      },
+      {
+       "text": "형한테",
+       "confidence": 1.0
+      },
+      {
+       "text": "있는데",
+       "confidence": 1.0
+      },
+      {
+       "text": "왜",
+       "confidence": 1.0
+      },
+      {
+       "text": "우리한테",
+       "confidence": 1.0
+      },
+      {
+       "text": "난리예요.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": []
+  },
+  {
+   "panel": "panel_034.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_034_00",
+     "class": "dialog_bubble",
+     "box": [
+      377,
+      315,
+      658,
+      502
+     ],
+     "det_confidence": 0.828,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      14,
+      95,
+      547,
+      919
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_034_01",
+     "class": "dialog_bubble",
+     "box": [
+      249,
+      778,
+      658,
+      1013
+     ],
+     "det_confidence": 0.847,
+     "text": "쪽팔린 줄 알아요, 진짜로.",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "쪽팔린",
+       "confidence": 0.997
+      },
+      {
+       "text": "줄",
+       "confidence": 1.0
+      },
+      {
+       "text": "알아요,",
+       "confidence": 1.0
+      },
+      {
+       "text": "진짜로.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      14,
+      95,
+      547,
+      919
+     ],
+     "speaker_source": "magi_assoc+pass2",
+     "text_ocr_asli": "쪽팔린 줄 알아요, 진짜로.",
+     "clean_sumber": "cek visual"
+    },
+    {
+     "id": "ch070_panel_034_02",
+     "class": "dialog_bubble",
+     "box": [
+      298,
+      920,
+      666,
+      1004
+     ],
+     "det_confidence": 0.278,
+     "text": "진짜도.",
+     "ocr_confidence": 0.926,
+     "raw_lines": [
+      {
+       "text": "진짜도.",
+       "confidence": 0.926
+      }
+     ],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc",
+     "clean_status": "dibuang"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      14,
+      95,
+      547,
+      919
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_035.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_035_00",
+     "class": "dialog_bubble",
+     "box": [
+      148,
+      174,
+      535,
+      415
+     ],
+     "det_confidence": 0.864,
+     "text": "너네 선배 누구 있냐고.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "너네",
+       "confidence": 1.0
+      },
+      {
+       "text": "선배",
+       "confidence": 0.999
+      },
+      {
+       "text": "누구",
+       "confidence": 1.0
+      },
+      {
+       "text": "있냐고.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      69,
+      509,
+      302,
+      948
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_035_01",
+     "class": "dialog_bubble",
+     "box": [
+      145,
+      1037,
+      535,
+      1297
+     ],
+     "det_confidence": 0.887,
+     "text": "우리 학교 우리가 회라 선배 없는데요.",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "우리",
+       "confidence": 1.0
+      },
+      {
+       "text": "학교",
+       "confidence": 1.0
+      },
+      {
+       "text": "우리가",
+       "confidence": 1.0
+      },
+      {
+       "text": "회라",
+       "confidence": 0.997
+      },
+      {
+       "text": "선배",
+       "confidence": 0.999
+      },
+      {
+       "text": "없는데요.",
+       "confidence": 0.996
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      286,
+      520,
+      629,
+      949
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      286,
+      520,
+      629,
+      949
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      69,
+      509,
+      302,
+      948
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_036.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_036_00",
+     "class": "dialog_bubble",
+     "box": [
+      60,
+      49,
+      399,
+      252
+     ],
+     "det_confidence": 0.858,
+     "text": "중학교 선배는 있을거 아냐?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "중학교",
+       "confidence": 1.0
+      },
+      {
+       "text": "선배는",
+       "confidence": 1.0
+      },
+      {
+       "text": "있을거",
+       "confidence": 1.0
+      },
+      {
+       "text": "아냐?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_01",
+     "class": "dialog_bubble",
+     "box": [
+      329,
+      231,
+      619,
+      420
+     ],
+     "det_confidence": 0.875,
+     "text": "설민수 형은 아시죠?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "설민수",
+       "confidence": 1.0
+      },
+      {
+       "text": "형은",
+       "confidence": 1.0
+      },
+      {
+       "text": "아시죠?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_02",
+     "class": "dialog_bubble",
+     "box": [
+      112,
+      433,
+      416,
+      630
+     ],
+     "det_confidence": 0.874,
+     "text": "...그 형 말고 다른 선배.",
+     "ocr_confidence": 0.976,
+     "raw_lines": [
+      {
+       "text": "...그 형 말고",
+       "confidence": 0.929
+      },
+      {
+       "text": "다른",
+       "confidence": 1.0
+      },
+      {
+       "text": "선배.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_03",
+     "class": "dialog_bubble",
+     "box": [
+      321,
+      588,
+      575,
+      752
+     ],
+     "det_confidence": 0.873,
+     "text": "기철이 형 아세요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "기철이",
+       "confidence": 1.0
+      },
+      {
+       "text": "형",
+       "confidence": 1.0
+      },
+      {
+       "text": "아세요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      336,
+      1160,
+      463,
+      1330
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_04",
+     "class": "dialog_bubble",
+     "box": [
+      126,
+      784,
+      407,
+      976
+     ],
+     "det_confidence": 0.881,
+     "text": "아, 기철이랑 아는 사이구나?",
+     "ocr_confidence": 0.943,
+     "raw_lines": [
+      {
+       "text": "아,",
+       "confidence": 0.814
+      },
+      {
+       "text": "기철이랑",
+       "confidence": 1.0
+      },
+      {
+       "text": "아는",
+       "confidence": 1.0
+      },
+      {
+       "text": "사이구나?",
+       "confidence": 0.959
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_05",
+     "class": "dialog_bubble",
+     "box": [
+      324,
+      920,
+      569,
+      1096
+     ],
+     "det_confidence": 0.87,
+     "text": "기철이 형한테 전화할까요?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "기철이",
+       "confidence": 1.0
+      },
+      {
+       "text": "형한테",
+       "confidence": 1.0
+      },
+      {
+       "text": "전화할까요?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      336,
+      1160,
+      463,
+      1330
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_036_06",
+     "class": "dialog_bubble",
+     "box": [
+      242,
+      1380,
+      441,
+      1538
+     ],
+     "det_confidence": 0.776,
+     "text": "...돼, 됐어.",
+     "ocr_confidence": 0.996,
+     "raw_lines": [
+      {
+       "text": "...돼,",
+       "confidence": 0.992
+      },
+      {
+       "text": "됐어.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      247,
+      1166,
+      362,
+      1348
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      336,
+      1160,
+      463,
+      1330
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_037.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_037_00",
+     "class": "dialog_bubble",
+     "box": [
+      463,
+      1567,
+      675,
+      1600
+     ],
+     "det_confidence": 0.391,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      93,
+      1086,
+      567,
+      1603
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_038.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_038_00",
+     "class": "dialog_bubble",
+     "box": [
+      477,
+      0,
+      665,
+      91
+     ],
+     "det_confidence": 0.768,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      34,
+      -4,
+      648,
+      148
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_038_01",
+     "class": "narration_box",
+     "box": [
+      132,
+      1114,
+      214,
+      1151
+     ],
+     "det_confidence": 0.356,
+     "text": "아펙!",
+     "ocr_confidence": 0.811,
+     "raw_lines": [
+      {
+       "text": "아펙!",
+       "confidence": 0.811
+      }
+     ],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_038_02",
+     "class": "dialog_bubble",
+     "box": [
+      313,
+      1122,
+      570,
+      1292
+     ],
+     "det_confidence": 0.853,
+     "text": "야, 야.",
+     "ocr_confidence": 0.996,
+     "raw_lines": [
+      {
+       "text": "야,",
+       "confidence": 0.999
+      },
+      {
+       "text": "야.",
+       "confidence": 0.994
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      468,
+      1336,
+      618,
+      1600
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      468,
+      1336,
+      618,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      34,
+      -4,
+      648,
+      148
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      215,
+      1539,
+      288,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      217,
+      1446,
+      322,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      61,
+      1251,
+      249,
+      1595
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      33,
+      1104,
+      216,
+      1597
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 6,
+     "box": [
+      104,
+      -7,
+      510,
+      148
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 7,
+     "box": [
+      405,
+      1582,
+      464,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_039.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_039_00",
+     "class": "dialog_bubble",
+     "box": [
+      137,
+      679,
+      541,
+      943
+     ],
+     "det_confidence": 0.867,
+     "text": "뭘 싸우기까지 하고 있어..",
+     "ocr_confidence": 0.988,
+     "raw_lines": [
+      {
+       "text": "뭘",
+       "confidence": 1.0
+      },
+      {
+       "text": "싸우기까지",
+       "confidence": 1.0
+      },
+      {
+       "text": "하고",
+       "confidence": 1.0
+      },
+      {
+       "text": "있어..",
+       "confidence": 0.952
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_039_01",
+     "class": "sfx",
+     "box": [
+      338,
+      1304,
+      509,
+      1397
+     ],
+     "det_confidence": 0.368,
+     "text": "BeaS",
+     "ocr_confidence": 0.676,
+     "raw_lines": [
+      {
+       "text": "BeaS",
+       "confidence": 0.676
+      }
+     ],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      311,
+      -4,
+      447,
+      105
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      212,
+      -3,
+      288,
+      102
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      415,
+      -4,
+      492,
+      108
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      46,
+      -6,
+      278,
+      107
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      32,
+      -4,
+      96,
+      104
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      488,
+      -5,
+      618,
+      110
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 6,
+     "box": [
+      301,
+      -5,
+      353,
+      92
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_040.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_040_00",
+     "class": "dialog_bubble",
+     "box": [
+      109,
+      737,
+      405,
+      942
+     ],
+     "det_confidence": 0.833,
+     "text": "기량아..",
+     "ocr_confidence": 0.915,
+     "raw_lines": [
+      {
+       "text": "기량아..",
+       "confidence": 0.915
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 5,
+     "speaker_box": [
+      65,
+      981,
+      223,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_040_01",
+     "class": "dialog_bubble",
+     "box": [
+      268,
+      969,
+      614,
+      1209
+     ],
+     "det_confidence": 0.872,
+     "text": "늦었다, 미안. 여기 처음이라.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "늦었다,",
+       "confidence": 1.0
+      },
+      {
+       "text": "미안.",
+       "confidence": 1.0
+      },
+      {
+       "text": "여기",
+       "confidence": 1.0
+      },
+      {
+       "text": "처음이라.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 4,
+     "speaker_box": [
+      349,
+      1288,
+      433,
+      1598
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      114,
+      -6,
+      581,
+      48
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      448,
+      1239,
+      606,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      303,
+      -3,
+      581,
+      44
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      192,
+      1292,
+      292,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      349,
+      1288,
+      433,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      65,
+      981,
+      223,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_041.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_041_00",
+     "class": "sfx",
+     "box": [
+      353,
+      0,
+      443,
+      44
+     ],
+     "det_confidence": 0.4,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_041_01",
+     "class": "narration_box",
+     "box": [
+      269,
+      1029,
+      423,
+      1115
+     ],
+     "det_confidence": 0.723,
+     "text": "웃!?",
+     "ocr_confidence": 0.934,
+     "raw_lines": [
+      {
+       "text": "웃!?",
+       "confidence": 0.934
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ]
+  },
+  {
+   "panel": "panel_042.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_042_00",
+     "class": "narration_box",
+     "box": [
+      171,
+      305,
+      519,
+      390
+     ],
+     "det_confidence": 0.8,
+     "text": "뭐야 이 사람?",
+     "ocr_confidence": 0.953,
+     "raw_lines": [
+      {
+       "text": "뭐야",
+       "confidence": 1.0
+      },
+      {
+       "text": "이",
+       "confidence": 1.0
+      },
+      {
+       "text": "사람?",
+       "confidence": 0.858
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_042_01",
+     "class": "narration_box",
+     "box": [
+      135,
+      1140,
+      563,
+      1224
+     ],
+     "det_confidence": 0.835,
+     "text": "엄청난 꽃미남!!",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "엄청난",
+       "confidence": 1.0
+      },
+      {
+       "text": "꽃미남!!",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_042_02",
+     "class": "dialog_bubble",
+     "box": [
+      32,
+      1242,
+      369,
+      1508
+     ],
+     "det_confidence": 0.868,
+     "text": "대화로 해, 대화로.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "대화로",
+       "confidence": 1.0
+      },
+      {
+       "text": "해,",
+       "confidence": 1.0
+      },
+      {
+       "text": "대화로.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      351,
+      1370,
+      564,
+      1600
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      351,
+      1370,
+      564,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      105,
+      -5,
+      630,
+      285
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_043.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_043_00",
+     "class": "narration_box",
+     "box": [
+      284,
+      175,
+      565,
+      266
+     ],
+     "det_confidence": 0.703,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_043_01",
+     "class": "dialog_bubble",
+     "box": [
+      42,
+      652,
+      350,
+      860
+     ],
+     "det_confidence": 0.559,
+     "text": "계정고 2학년 최기량",
+     "ocr_confidence": 0.989,
+     "raw_lines": [
+      {
+       "text": "계정고",
+       "confidence": 1.0
+      },
+      {
+       "text": "2학년",
+       "confidence": 0.988
+      },
+      {
+       "text": "최기량",
+       "confidence": 0.979
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      130,
+      -3,
+      663,
+      878
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      130,
+      -3,
+      663,
+      878
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_044.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": []
+  },
+  {
+   "panel": "panel_045.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_045_00",
+     "class": "dialog_bubble",
+     "box": [
+      211,
+      78,
+      570,
+      315
+     ],
+     "det_confidence": 0.882,
+     "text": "어? 잠겨있는데?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "어?",
+       "confidence": 1.0
+      },
+      {
+       "text": "잠겨있는데?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      392,
+      1426,
+      540,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_045_01",
+     "class": "dialog_bubble",
+     "box": [
+      299,
+      1150,
+      614,
+      1357
+     ],
+     "det_confidence": 0.877,
+     "text": "누가 담배피나?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "누가",
+       "confidence": 1.0
+      },
+      {
+       "text": "담배피나?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      383,
+      1422,
+      632,
+      1605
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      392,
+      1426,
+      540,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      557,
+      1465,
+      631,
+      1605
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      383,
+      1422,
+      632,
+      1605
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_046.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_046_00",
+     "class": "dialog_bubble",
+     "box": [
+      77,
+      162,
+      425,
+      401
+     ],
+     "det_confidence": 0.863,
+     "text": "아 뭐야~ 양치해야 되는데.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "아",
+       "confidence": 1.0
+      },
+      {
+       "text": "뭐야~",
+       "confidence": 1.0
+      },
+      {
+       "text": "양치해야",
+       "confidence": 1.0
+      },
+      {
+       "text": "되는데.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      409,
+      -7,
+      534,
+      250
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_046_01",
+     "class": "dialog_bubble",
+     "box": [
+      154,
+      1536,
+      556,
+      1600
+     ],
+     "det_confidence": 0.732,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      171,
+      1535,
+      535,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      569,
+      -6,
+      637,
+      342
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      409,
+      -7,
+      534,
+      250
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_047.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_047_00",
+     "class": "dialog_bubble",
+     "box": [
+      125,
+      0,
+      539,
+      178
+     ],
+     "det_confidence": 0.844,
+     "text": "왜, 왜  그래 효림아....?",
+     "ocr_confidence": 0.952,
+     "raw_lines": [
+      {
+       "text": "왜, 왜",
+       "confidence": 0.999
+      },
+      {
+       "text": " 그래",
+       "confidence": 0.943
+      },
+      {
+       "text": "효림아....?",
+       "confidence": 0.913
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      61,
+      340,
+      579,
+      1153
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_047_01",
+     "class": "dialog_bubble",
+     "box": [
+      68,
+      1402,
+      492,
+      1600
+     ],
+     "det_confidence": 0.873,
+     "text": "친한척하지 말고, 너할 말 없어?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "친한척하지",
+       "confidence": 1.0
+      },
+      {
+       "text": "말고,",
+       "confidence": 1.0
+      },
+      {
+       "text": "너할",
+       "confidence": 1.0
+      },
+      {
+       "text": "말",
+       "confidence": 1.0
+      },
+      {
+       "text": "없어?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      61,
+      340,
+      579,
+      1153
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      61,
+      340,
+      579,
+      1153
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_048.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_048_00",
+     "class": "dialog_bubble",
+     "box": [
+      72,
+      1,
+      462,
+      47
+     ],
+     "det_confidence": 0.479,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_048_01",
+     "class": "dialog_bubble",
+     "box": [
+      77,
+      0,
+      477,
+      33
+     ],
+     "det_confidence": 0.298,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_048_02",
+     "class": "dialog_bubble",
+     "box": [
+      200,
+      77,
+      617,
+      337
+     ],
+     "det_confidence": 0.873,
+     "text": "나한테 말고 이리나한테?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "나한테",
+       "confidence": 1.0
+      },
+      {
+       "text": "말고",
+       "confidence": 1.0
+      },
+      {
+       "text": "이리나한테?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      63,
+      413,
+      643,
+      1222
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      63,
+      413,
+      643,
+      1222
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_049.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_049_00",
+     "class": "dialog_bubble",
+     "box": [
+      119,
+      239,
+      361,
+      434
+     ],
+     "det_confidence": 0.804,
+     "text": "어,",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "어,",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      12,
+      678,
+      685,
+      1245
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_049_01",
+     "class": "dialog_bubble",
+     "box": [
+      395,
+      444,
+      568,
+      592
+     ],
+     "det_confidence": 0.761,
+     "text": "어,",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "어,",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      12,
+      678,
+      685,
+      1245
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_049_02",
+     "class": "dialog_bubble",
+     "box": [
+      201,
+      1373,
+      471,
+      1581
+     ],
+     "det_confidence": 0.852,
+     "text": "어..?",
+     "ocr_confidence": 0.941,
+     "raw_lines": [
+      {
+       "text": "어..?",
+       "confidence": 0.941
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      12,
+      678,
+      685,
+      1245
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      12,
+      678,
+      685,
+      1245
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_050.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_050_00",
+     "class": "dialog_bubble",
+     "box": [
+      418,
+      414,
+      634,
+      584
+     ],
+     "det_confidence": 0.797,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      77,
+      475,
+      445,
+      877
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_050_01",
+     "class": "dialog_bubble",
+     "box": [
+      114,
+      1271,
+      576,
+      1502
+     ],
+     "det_confidence": 0.858,
+     "text": "뻔뻔하게 아무것도 모르는 척이야.",
+     "ocr_confidence": 0.982,
+     "raw_lines": [
+      {
+       "text": "뻔뻔하게",
+       "confidence": 1.0
+      },
+      {
+       "text": "아무것도",
+       "confidence": 1.0
+      },
+      {
+       "text": "모르는",
+       "confidence": 1.0
+      },
+      {
+       "text": "척이야.",
+       "confidence": 0.926
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      253,
+      1555,
+      625,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      253,
+      1555,
+      625,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      77,
+      475,
+      445,
+      877
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_051.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_051_00",
+     "class": "dialog_bubble",
+     "box": [
+      182,
+      922,
+      503,
+      1130
+     ],
+     "det_confidence": 0.875,
+     "text": "너H 아파트 살지?",
+     "ocr_confidence": 0.975,
+     "raw_lines": [
+      {
+       "text": "너H",
+       "confidence": 0.925
+      },
+      {
+       "text": "아파트",
+       "confidence": 1.0
+      },
+      {
+       "text": "살지?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      215,
+      1529,
+      482,
+      1598
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_051_01",
+     "class": "dialog_bubble",
+     "box": [
+      121,
+      1177,
+      569,
+      1447
+     ],
+     "det_confidence": 0.868,
+     "text": "내가 어제 저녁에 뭘 봤는지 얘기해줘야 기억이 나겠냐?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "내가",
+       "confidence": 1.0
+      },
+      {
+       "text": "어제",
+       "confidence": 1.0
+      },
+      {
+       "text": "저녁에",
+       "confidence": 1.0
+      },
+      {
+       "text": "뭘",
+       "confidence": 1.0
+      },
+      {
+       "text": "봤는지",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘기해줘야",
+       "confidence": 1.0
+      },
+      {
+       "text": "기억이",
+       "confidence": 1.0
+      },
+      {
+       "text": "나겠냐?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      215,
+      1529,
+      482,
+      1598
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      51,
+      -5,
+      643,
+      353
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      215,
+      1529,
+      482,
+      1598
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      231,
+      -4,
+      647,
+      353
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_052.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_052_00",
+     "class": "dialog_bubble",
+     "box": [
+      158,
+      1360,
+      518,
+      1573
+     ],
+     "det_confidence": 0.818,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": "UNK_noface",
+     "needs_visual": true,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      70,
+      -3,
+      637,
+      758
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      70,
+      -3,
+      637,
+      758
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_053.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_053_00",
+     "class": "sfx",
+     "box": [
+      473,
+      309,
+      617,
+      427
+     ],
+     "det_confidence": 0.263,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_053_01",
+     "class": "dialog_bubble",
+     "box": [
+      182,
+      933,
+      509,
+      1142
+     ],
+     "det_confidence": 0.843,
+     "text": "너 뭐야!?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "너",
+       "confidence": 1.0
+      },
+      {
+       "text": "뭐야!?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 3,
+     "speaker_box": [
+      5,
+      81,
+      690,
+      561
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_053_02",
+     "class": "dialog_bubble",
+     "box": [
+      15,
+      1159,
+      377,
+      1380
+     ],
+     "det_confidence": 0.847,
+     "text": "왜 얘한테 ㅈㄹ이야 ㅆ발.",
+     "ocr_confidence": 0.967,
+     "raw_lines": [
+      {
+       "text": "왜",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘한테",
+       "confidence": 0.997
+      },
+      {
+       "text": "ㅈㄹ이야",
+       "confidence": 0.872
+      },
+      {
+       "text": "ㅆ발.",
+       "confidence": 0.998
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      46,
+      1488,
+      233,
+      1601
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_053_03",
+     "class": "dialog_bubble",
+     "box": [
+      243,
+      1327,
+      658,
+      1555
+     ],
+     "det_confidence": 0.854,
+     "text": "뭔 생각인진 몰라도 얘 ㅈㄴ 착한..",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "뭔",
+       "confidence": 1.0
+      },
+      {
+       "text": "생각인진",
+       "confidence": 0.999
+      },
+      {
+       "text": "몰라도",
+       "confidence": 1.0
+      },
+      {
+       "text": "얘",
+       "confidence": 1.0
+      },
+      {
+       "text": "ㅈㄴ",
+       "confidence": 0.996
+      },
+      {
+       "text": "착한..",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 5,
+     "speaker_box": [
+      375,
+      1571,
+      604,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      46,
+      1488,
+      233,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      374,
+      1577,
+      466,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      479,
+      1577,
+      594,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      5,
+      81,
+      690,
+      561
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      46,
+      1487,
+      232,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      375,
+      1571,
+      604,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_054.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_054_00",
+     "class": "sfx",
+     "box": [
+      258,
+      64,
+      359,
+      154
+     ],
+     "det_confidence": 0.793,
+     "text": "텁썩",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "텁썩",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_054_01",
+     "class": "dialog_bubble",
+     "box": [
+      447,
+      275,
+      672,
+      472
+     ],
+     "det_confidence": 0.785,
+     "text": "놔.",
+     "ocr_confidence": 0.991,
+     "raw_lines": [
+      {
+       "text": "놔.",
+       "confidence": 0.991
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 5,
+     "speaker_box": [
+      384,
+      -6,
+      645,
+      359
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_054_02",
+     "class": "dialog_bubble",
+     "box": [
+      129,
+      1041,
+      543,
+      1273
+     ],
+     "det_confidence": 0.873,
+     "text": "참나, 지 친구도 모르게 했나 보네.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "참나,",
+       "confidence": 1.0
+      },
+      {
+       "text": "지",
+       "confidence": 1.0
+      },
+      {
+       "text": "친구도",
+       "confidence": 1.0
+      },
+      {
+       "text": "모르게",
+       "confidence": 1.0
+      },
+      {
+       "text": "했나",
+       "confidence": 1.0
+      },
+      {
+       "text": "보네.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 4,
+     "speaker_box": [
+      63,
+      1359,
+      603,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      268,
+      1393,
+      596,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      67,
+      1356,
+      269,
+      1600
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      324,
+      -5,
+      482,
+      352
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      16,
+      -4,
+      384,
+      356
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      63,
+      1359,
+      603,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 5,
+     "box": [
+      384,
+      -6,
+      645,
+      359
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_055.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_055_00",
+     "class": "sfx",
+     "box": [
+      530,
+      286,
+      624,
+      363
+     ],
+     "det_confidence": 0.715,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_055_01",
+     "class": "dialog_bubble",
+     "box": [
+      96,
+      1021,
+      597,
+      1372
+     ],
+     "det_confidence": 0.875,
+     "text": "니 한번만 더 ㅆ발 ㅆ발 거리면 입에다 대걸레 처박아버린다.",
+     "ocr_confidence": 0.998,
+     "raw_lines": [
+      {
+       "text": "니",
+       "confidence": 1.0
+      },
+      {
+       "text": "한번만",
+       "confidence": 1.0
+      },
+      {
+       "text": "더",
+       "confidence": 1.0
+      },
+      {
+       "text": "ㅆ발",
+       "confidence": 0.993
+      },
+      {
+       "text": "ㅆ발",
+       "confidence": 0.999
+      },
+      {
+       "text": "거리면",
+       "confidence": 1.0
+      },
+      {
+       "text": "입에다",
+       "confidence": 1.0
+      },
+      {
+       "text": "대걸레",
+       "confidence": 0.999
+      },
+      {
+       "text": "처박아버린다.",
+       "confidence": 0.989
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      370,
+      1444,
+      637,
+      1601
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      65,
+      -5,
+      630,
+      479
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      243,
+      -10,
+      633,
+      475
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      370,
+      1444,
+      637,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      64,
+      -4,
+      306,
+      472
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      215,
+      1579,
+      293,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_056.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_056_00",
+     "class": "dialog_bubble",
+     "box": [
+      212,
+      603,
+      472,
+      798
+     ],
+     "det_confidence": 0.815,
+     "text": "커헉!",
+     "ocr_confidence": 0.991,
+     "raw_lines": [
+      {
+       "text": "커헉!",
+       "confidence": 0.991
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      79,
+      -3,
+      430,
+      592
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_056_01",
+     "class": "dialog_bubble",
+     "box": [
+      32,
+      1346,
+      448,
+      1573
+     ],
+     "det_confidence": 0.872,
+     "text": "키만 먹다리같이 큰 게 쎈척이야.",
+     "ocr_confidence": 0.955,
+     "raw_lines": [
+      {
+       "text": "키만",
+       "confidence": 1.0
+      },
+      {
+       "text": "먹다리같이",
+       "confidence": 0.9
+      },
+      {
+       "text": "큰 게",
+       "confidence": 0.941
+      },
+      {
+       "text": "쎈척이야.",
+       "confidence": 0.978
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_056_02",
+     "class": "dialog_bubble",
+     "box": [
+      249,
+      1571,
+      607,
+      1600
+     ],
+     "det_confidence": 0.466,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_056_03",
+     "class": "dialog_bubble",
+     "box": [
+      373,
+      1572,
+      592,
+      1600
+     ],
+     "det_confidence": 0.274,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      79,
+      -3,
+      430,
+      592
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      369,
+      -9,
+      630,
+      592
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_057.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_057_00",
+     "class": "dialog_bubble",
+     "box": [
+      167,
+      0,
+      667,
+      240
+     ],
+     "det_confidence": 0.873,
+     "text": "고등학교 올라오기 전엔 니 존재도 몰랐는데.",
+     "ocr_confidence": 0.98,
+     "raw_lines": [
+      {
+       "text": "고등학교",
+       "confidence": 1.0
+      },
+      {
+       "text": "올라오기",
+       "confidence": 0.995
+      },
+      {
+       "text": "전엔",
+       "confidence": 0.999
+      },
+      {
+       "text": "니 존재도",
+       "confidence": 0.906
+      },
+      {
+       "text": "몰랐는데.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      71,
+      315,
+      647,
+      1030
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_057_01",
+     "class": "sfx",
+     "box": [
+      100,
+      324,
+      213,
+      412
+     ],
+     "det_confidence": 0.774,
+     "text": "부들",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "부들",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_057_02",
+     "class": "sfx",
+     "box": [
+      503,
+      596,
+      611,
+      678
+     ],
+     "det_confidence": 0.72,
+     "text": "부들",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "부들",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_057_03",
+     "class": "dialog_bubble",
+     "box": [
+      127,
+      938,
+      551,
+      1210
+     ],
+     "det_confidence": 0.85,
+     "text": "담배나 피러 가, 멍청아.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "담배나",
+       "confidence": 1.0
+      },
+      {
+       "text": "피러",
+       "confidence": 1.0
+      },
+      {
+       "text": "가,",
+       "confidence": 1.0
+      },
+      {
+       "text": "멍청아.",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      71,
+      315,
+      647,
+      1030
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      71,
+      315,
+      647,
+      1030
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_058.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_058_00",
+     "class": "dialog_bubble",
+     "box": [
+      278,
+      386,
+      609,
+      607
+     ],
+     "det_confidence": 0.87,
+     "text": "야, 안 들려? 대답하라고.",
+     "ocr_confidence": 0.995,
+     "raw_lines": [
+      {
+       "text": "야,",
+       "confidence": 0.999
+      },
+      {
+       "text": "안",
+       "confidence": 1.0
+      },
+      {
+       "text": "들려?",
+       "confidence": 0.982
+      },
+      {
+       "text": "대답하라고.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 2,
+     "speaker_box": [
+      367,
+      835,
+      631,
+      1385
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_058_01",
+     "class": "dialog_bubble",
+     "box": [
+      90,
+      587,
+      413,
+      785
+     ],
+     "det_confidence": 0.832,
+     "text": "그..그게..",
+     "ocr_confidence": 0.967,
+     "raw_lines": [
+      {
+       "text": "그..그게..",
+       "confidence": 0.967
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      79,
+      832,
+      327,
+      1463
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_058_02",
+     "class": "dialog_bubble",
+     "box": [
+      195,
+      1411,
+      497,
+      1600
+     ],
+     "det_confidence": 0.845,
+     "text": "이..",
+     "ocr_confidence": 0.963,
+     "raw_lines": [
+      {
+       "text": "이..",
+       "confidence": 0.963
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 3,
+     "speaker_box": [
+      75,
+      1237,
+      635,
+      1566
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      79,
+      832,
+      327,
+      1463
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      77,
+      831,
+      636,
+      1562
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      367,
+      835,
+      631,
+      1385
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      75,
+      1237,
+      635,
+      1566
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_059.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_059_00",
+     "class": "dialog_bubble",
+     "box": [
+      203,
+      0,
+      473,
+      30
+     ],
+     "det_confidence": 0.485,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_059_01",
+     "class": "dialog_bubble",
+     "box": [
+      99,
+      553,
+      464,
+      780
+     ],
+     "det_confidence": 0.831,
+     "text": "이런..",
+     "ocr_confidence": 0.913,
+     "raw_lines": [
+      {
+       "text": "이런..",
+       "confidence": 0.913
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      174,
+      1208,
+      625,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_059_02",
+     "class": "dialog_bubble",
+     "box": [
+      79,
+      795,
+      608,
+      1077
+     ],
+     "det_confidence": 0.859,
+     "text": "미친ㄴ이!!",
+     "ocr_confidence": 0.983,
+     "raw_lines": [
+      {
+       "text": "미친ㄴ이!!",
+       "confidence": 0.983
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      174,
+      1208,
+      625,
+      1602
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      174,
+      1208,
+      625,
+      1602
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_060.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_060_00",
+     "class": "sfx",
+     "box": [
+      75,
+      64,
+      292,
+      358
+     ],
+     "det_confidence": 0.742,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    }
+   ]
+  },
+  {
+   "panel": "panel_061.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_061_00",
+     "class": "dialog_bubble",
+     "box": [
+      45,
+      893,
+      291,
+      1113
+     ],
+     "det_confidence": 0.843,
+     "text": "!?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "!?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      455,
+      1178,
+      609,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_061_01",
+     "class": "dialog_bubble",
+     "box": [
+      355,
+      995,
+      644,
+      1174
+     ],
+     "det_confidence": 0.839,
+     "text": "..싸우는거 아냐..?",
+     "ocr_confidence": 0.994,
+     "raw_lines": [
+      {
+       "text": "..싸우는거",
+       "confidence": 0.988
+      },
+      {
+       "text": "아냐..?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      455,
+      1178,
+      609,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_061_02",
+     "class": "sfx",
+     "box": [
+      551,
+      1094,
+      644,
+      1178
+     ],
+     "det_confidence": 0.704,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true
+    },
+    {
+     "id": "ch070_panel_061_03",
+     "class": "dialog_bubble",
+     "box": [
+      66,
+      1414,
+      289,
+      1581
+     ],
+     "det_confidence": 0.794,
+     "text": "설마..",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "설마..",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      269,
+      1211,
+      435,
+      1599
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_061_04",
+     "class": "sfx",
+     "box": [
+      72,
+      1408,
+      173,
+      1486
+     ],
+     "det_confidence": 0.759,
+     "text": "웅성",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "웅성",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      455,
+      1178,
+      609,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      269,
+      1211,
+      435,
+      1599
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      157,
+      -2,
+      395,
+      137
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      605,
+      1270,
+      681,
+      1601
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_062.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": []
+  },
+  {
+   "panel": "panel_063.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_063_00",
+     "class": "dialog_bubble",
+     "box": [
+      72,
+      1086,
+      534,
+      1326
+     ],
+     "det_confidence": 0.844,
+     "text": "아주 다 만만하지?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "아주",
+       "confidence": 1.0
+      },
+      {
+       "text": "다",
+       "confidence": 1.0
+      },
+      {
+       "text": "만만하지?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_063_01",
+     "class": "dialog_bubble",
+     "box": [
+      199,
+      1350,
+      621,
+      1600
+     ],
+     "det_confidence": 0.885,
+     "text": "어디서 엄한 애 잡고 시비야?",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "어디서",
+       "confidence": 1.0
+      },
+      {
+       "text": "엄한",
+       "confidence": 1.0
+      },
+      {
+       "text": "애",
+       "confidence": 0.999
+      },
+      {
+       "text": "잡고",
+       "confidence": 1.0
+      },
+      {
+       "text": "시비야?",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    }
+   ],
+   "magi_characters": []
+  },
+  {
+   "panel": "panel_064.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_064_00",
+     "class": "dialog_bubble",
+     "box": [
+      98,
+      1284,
+      594,
+      1594
+     ],
+     "det_confidence": 0.861,
+     "text": "지야말로 오빠 백 믿고 깝치는 주제에.",
+     "ocr_confidence": 0.996,
+     "raw_lines": [
+      {
+       "text": "지야말로",
+       "confidence": 1.0
+      },
+      {
+       "text": "오빠",
+       "confidence": 1.0
+      },
+      {
+       "text": "백",
+       "confidence": 1.0
+      },
+      {
+       "text": "믿고",
+       "confidence": 0.976
+      },
+      {
+       "text": "깝치는",
+       "confidence": 0.998
+      },
+      {
+       "text": "주제에.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      63,
+      12,
+      398,
+      636
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      63,
+      12,
+      398,
+      636
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_065.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_065_00",
+     "class": "dialog_bubble",
+     "box": [
+      51,
+      1404,
+      509,
+      1600
+     ],
+     "det_confidence": 0.872,
+     "text": "니, 니네 오빠가 잘 나간거지",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "니,",
+       "confidence": 1.0
+      },
+      {
+       "text": "니네",
+       "confidence": 1.0
+      },
+      {
+       "text": "오빠가",
+       "confidence": 1.0
+      },
+      {
+       "text": "잘",
+       "confidence": 1.0
+      },
+      {
+       "text": "나간거지",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      65,
+      125,
+      443,
+      847
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      65,
+      125,
+      443,
+      847
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_066.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_066_00",
+     "class": "dialog_bubble",
+     "box": [
+      44,
+      2,
+      496,
+      77
+     ],
+     "det_confidence": 0.734,
+     "text": "",
+     "ocr_confidence": 0.0,
+     "raw_lines": [],
+     "speaker": null,
+     "needs_visual": true,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_066_01",
+     "class": "dialog_bubble",
+     "box": [
+      167,
+      69,
+      650,
+      349
+     ],
+     "det_confidence": 0.852,
+     "text": "지가 잘 나가는줄 알아.",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "지가",
+       "confidence": 1.0
+      },
+      {
+       "text": "잘",
+       "confidence": 1.0
+      },
+      {
+       "text": "나가는줄",
+       "confidence": 0.999
+      },
+      {
+       "text": "알아.",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      127,
+      415,
+      555,
+      1262
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_066_02",
+     "class": "sfx",
+     "box": [
+      21,
+      468,
+      246,
+      648
+     ],
+     "det_confidence": 0.835,
+     "text": "두근",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "두근",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_066_03",
+     "class": "sfx",
+     "box": [
+      464,
+      629,
+      670,
+      791
+     ],
+     "det_confidence": 0.816,
+     "text": "두",
+     "ocr_confidence": 0.999,
+     "raw_lines": [
+      {
+       "text": "두",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_066_05",
+     "class": "dialog_bubble",
+     "box": [
+      352,
+      1158,
+      637,
+      1247
+     ],
+     "det_confidence": 0.636,
+     "text": "ㅆㅂ",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "ㅆㅂ",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_066_04",
+     "class": "dialog_bubble",
+     "box": [
+      341,
+      1249,
+      616,
+      1340
+     ],
+     "det_confidence": 0.738,
+     "text": "미친ㄴ이.",
+     "ocr_confidence": 0.981,
+     "raw_lines": [
+      {
+       "text": "미친ㄴ이.",
+       "confidence": 0.981
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      127,
+      415,
+      555,
+      1262
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      127,
+      415,
+      555,
+      1262
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ],
+   "urutan_ocr_asli": [
+    "ch070_panel_066_00",
+    "ch070_panel_066_01",
+    "ch070_panel_066_02",
+    "ch070_panel_066_03",
+    "ch070_panel_066_04",
+    "ch070_panel_066_05"
+   ]
+  },
+  {
+   "panel": "panel_067.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": []
+  },
+  {
+   "panel": "panel_068.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_068_00",
+     "class": "narration_box",
+     "box": [
+      254,
+      849,
+      443,
+      907
+     ],
+     "det_confidence": 0.473,
+     "text": "설효림은 오빠를 좋아하지 않았지만",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "설효림은",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "text_ocr_asli": "설효림은",
+     "clean_sumber": "otomatis: caption terpecah per baris",
+     "gabung_dari": [
+      "ch070_panel_068_01"
+     ]
+    },
+    {
+     "id": "ch070_panel_068_01",
+     "class": "narration_box",
+     "box": [
+      83,
+      898,
+      594,
+      976
+     ],
+     "det_confidence": 0.72,
+     "text": "오빠를 좋아하지 않았지만",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "오빠를",
+       "confidence": 1.0
+      },
+      {
+       "text": "좋아하지",
+       "confidence": 1.0
+      },
+      {
+       "text": "않았지만",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "clean_status": "digabung",
+     "clean_ke": "ch070_panel_068_00"
+    }
+   ]
+  },
+  {
+   "panel": "panel_069.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_069_00",
+     "class": "narration_box",
+     "box": [
+      89,
+      145,
+      591,
+      220
+     ],
+     "det_confidence": 0.781,
+     "text": "둘은 닮은게 하나 있었다.",
+     "ocr_confidence": 0.998,
+     "raw_lines": [
+      {
+       "text": "둘은",
+       "confidence": 1.0
+      },
+      {
+       "text": "닮은게",
+       "confidence": 0.994
+      },
+      {
+       "text": "하나",
+       "confidence": 1.0
+      },
+      {
+       "text": "있었다.",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    },
+    {
+     "id": "ch070_panel_069_01",
+     "class": "dialog_bubble",
+     "box": [
+      32,
+      497,
+      298,
+      656
+     ],
+     "det_confidence": 0.812,
+     "text": "야, 먹다리.",
+     "ocr_confidence": 0.968,
+     "raw_lines": [
+      {
+       "text": "야,",
+       "confidence": 0.999
+      },
+      {
+       "text": "먹다리.",
+       "confidence": 0.938
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      254,
+      220,
+      684,
+      678
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      254,
+      220,
+      684,
+      678
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_070.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_070_00",
+     "class": "dialog_bubble",
+     "box": [
+      398,
+      115,
+      636,
+      279
+     ],
+     "det_confidence": 0.859,
+     "text": "너랑 싸워서",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "너랑",
+       "confidence": 0.999
+      },
+      {
+       "text": "싸워서",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      144,
+      74,
+      403,
+      666
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_070_01",
+     "class": "dialog_bubble",
+     "box": [
+      347,
+      542,
+      662,
+      713
+     ],
+     "det_confidence": 0.861,
+     "text": "내가 지는 한이 있더라도",
+     "ocr_confidence": 1.0,
+     "raw_lines": [
+      {
+       "text": "내가",
+       "confidence": 1.0
+      },
+      {
+       "text": "지는",
+       "confidence": 1.0
+      },
+      {
+       "text": "한이",
+       "confidence": 1.0
+      },
+      {
+       "text": "있더라도",
+       "confidence": 1.0
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 0,
+     "speaker_box": [
+      144,
+      74,
+      403,
+      666
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      144,
+      74,
+      403,
+      666
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      14,
+      70,
+      406,
+      669
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_071.jpg",
+   "width": 690,
+   "height": 1600,
+   "bubbles": [
+    {
+     "id": "ch070_panel_071_00",
+     "class": "dialog_bubble",
+     "box": [
+      173,
+      47,
+      514,
+      217
+     ],
+     "det_confidence": 0.863,
+     "text": "내가 꼭.",
+     "ocr_confidence": 0.97,
+     "raw_lines": [
+      {
+       "text": "내가",
+       "confidence": 1.0
+      },
+      {
+       "text": "꼭.",
+       "confidence": 0.94
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "speaker_source": "no_assoc"
+    },
+    {
+     "id": "ch070_panel_071_01",
+     "class": "dialog_bubble",
+     "box": [
+      246,
+      249,
+      649,
+      527
+     ],
+     "det_confidence": 0.853,
+     "text": "너 어디 하나 뜯어버린다.",
+     "ocr_confidence": 0.992,
+     "raw_lines": [
+      {
+       "text": "너",
+       "confidence": 1.0
+      },
+      {
+       "text": "어디",
+       "confidence": 1.0
+      },
+      {
+       "text": "하나",
+       "confidence": 1.0
+      },
+      {
+       "text": "뜯어버린다.",
+       "confidence": 0.969
+      }
+     ],
+     "speaker": "UNK_noface",
+     "needs_visual": false,
+     "speaker_row": null,
+     "speaker_cluster": null,
+     "speaker_det": 1,
+     "speaker_box": [
+      411,
+      722,
+      683,
+      1436
+     ],
+     "speaker_source": "magi_assoc+pass2"
+    },
+    {
+     "id": "ch070_panel_071_02",
+     "class": "narration_box",
+     "box": [
+      145,
+      1459,
+      545,
+      1543
+     ],
+     "det_confidence": 0.909,
+     "text": "한 성깔 한다는 거.",
+     "ocr_confidence": 0.959,
+     "raw_lines": [
+      {
+       "text": "한 성깔",
+       "confidence": 0.879
+      },
+      {
+       "text": "한다는",
+       "confidence": 1.0
+      },
+      {
+       "text": "거.",
+       "confidence": 0.999
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false
+    }
+   ],
+   "magi_characters": [
+    {
+     "det": 0,
+     "box": [
+      42,
+      887,
+      427,
+      1427
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 1,
+     "box": [
+      411,
+      722,
+      683,
+      1436
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 2,
+     "box": [
+      14,
+      441,
+      412,
+      1432
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 3,
+     "box": [
+      13,
+      443,
+      326,
+      1443
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    },
+    {
+     "det": 4,
+     "box": [
+      261,
+      888,
+      428,
+      1428
+     ],
+     "name": "UNK_noface",
+     "row": null,
+     "cluster": null
+    }
+   ]
+  },
+  {
+   "panel": "panel_072.jpg",
+   "width": 690,
+   "height": 350,
+   "bubbles": [
+    {
+     "id": "ch070_panel_072_00",
+     "class": "narration_box",
+     "box": [
+      339,
+      282,
+      532,
+      318
+     ],
+     "det_confidence": 0.514,
+     "text": "채색도움_두진",
+     "ocr_confidence": 0.975,
+     "raw_lines": [
+      {
+       "text": "채색도움_두진",
+       "confidence": 0.975
+      }
+     ],
+     "speaker": null,
+     "needs_visual": false,
+     "clean_status": "kredit"
+    }
+   ]
+  }
+ ]
+}

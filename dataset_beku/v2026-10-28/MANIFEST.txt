@@ -1,0 +1,31 @@
+Dataset beku Byeolisam — versi 2026-10-28
+
+Isi:
+  dialog_final.csv  dataset final (keluaran build_final_dataset.py), satu baris per teks, urut baca
+  dibuang.csv       teks yang dikeluarkan + alasannya
+  ringkasan.txt     jumlah per tokoh / tipe
+  manual_labels.csv + koreksi_*.csv  sumber label & koreksi saat dibekukan
+
+Catatan:
+  - Label ch006-ch217 lengkap (semua balon berteks berlabel).
+  - ch200 dikeluarkan (chapter spesial QnA).
+  - ch173 = uji buta; jangan dipakai untuk training.
+  - Tipe pikiran dikoreksi 2026-10-28: 317 balon ch006-100 + 45 balon ch101-217.
+  - Pembagian train/val/test BELUM ditetapkan.
+  - 'belum dilabel' (3312) di ringkasan = potongan duplikat/gabungan/kredit hasil apply_pembersihan.py
+    (clean_status di output_speaker_vf), bukan balon yang terlewat dilabel.
+
+Ringkasan:
+  dataset final: 26947 teks | dibuang 4717
+  dibuang menurut alasan: {'kredit': 226, 'kredit/judul/antarmuka': 38, 'duplikat': 574, 'bukan dialog (label X)': 356, 'belum dilabel': 3312, 'dicek visual': 59, 'digabung': 152}
+  per tipe: {'ucapan': 21108, 'pikiran': 4318, 'narasi': 1306, 'tulisan': 160, 'efek_suara': 40, 'ingatan': 15}
+
+SHA-256:
+  92857183d4b459874c931e2a0e4a1a61fb8b5ca6e926ebabbd5d2b7973fab9e4 *dialog_final.csv
+  a7dbf2045c0eb04ed82b04e8fabfbe32348deb150644bffe03eb8b153498f447 *dibuang.csv
+  2c85bb869e2c777875a678f9894f7725c3f61fa0d655f5cf2dbf88843d1fc577 *koreksi_gabung.csv
+  50e51ac8057a76f796e584b023ad090ca54bd1cd0db4c87abae5bf9e894fbeaa *koreksi_teks.csv
+  e2d3d930e84386a72045325c38626fc2d680a9d202a5bbd07a1e3a37d6d2dbf1 *koreksi_tipe.csv
+  5cbecddb1a4be8d31b028fb0f62e720ed9319e5d4d4dd3ae233fb0ccb83055c4 *koreksi_urutan.csv
+  cb922f9855c9ea1cddb027d082b9e0f0089ce7e9bc5ea781ec7b901854a570cb *manual_labels.csv
+  08f54ed5fb89bc4972a2eb32c830c96c304d5b2ff86af2a67143b832fe00fb58 *ringkasan.txt
