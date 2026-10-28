@@ -23,6 +23,8 @@ lab = {r["bubble_id"]: r for r in csv.DictReader(open("annotations/manual_labels
 kor = {r["bubble_id"]: r for r in csv.DictReader(open("annotations/koreksi_teks.csv", encoding="utf-8-sig"))}
 urut = {r["bubble_id"]: r for r in csv.DictReader(open("annotations/koreksi_urutan.csv", encoding="utf-8-sig"))}
 tipe_fix = {r["bubble_id"]: r["tipe_usulan"] for r in csv.DictReader(open("annotations/koreksi_tipe.csv", encoding="utf-8-sig"))}     if Path("annotations/koreksi_tipe.csv").exists() else {}
+# ID figuran per chapter (chNNN#A, ...): memisahkan figuran berbeda yang sama-sama berlabel "Unknown (...)"
+figuran = {r["bubble_id"]: r["figuran_id"] for r in csv.DictReader(open("annotations/figuran_id.csv", encoding="utf-8-sig"))}     if Path("annotations/figuran_id.csv").exists() else {}
 gabung = list(csv.DictReader(open("annotations/koreksi_gabung.csv", encoding="utf-8-sig")))     if Path("annotations/koreksi_gabung.csv").exists() else []
 norm = lambda t: re.sub(r"[\s.,!?~…;:\-]", "", t)
 # kredit / judul / antarmuka yang bukan isi cerita (makian tersensor seperti '!@#%@' tetap dialog)
@@ -171,7 +173,8 @@ for r in keep:
 
 for n, r in enumerate(keep, 1):
     r["urutan"] = n
-F = ["urutan", "chapter", "panel", "urut_panel", "bubble_id", "jenis_kotak", "pembicara", "tipe", "teks",
+    r["figuran_id"] = figuran.get(r["bubble_id"], "") if r["pembicara"] == "Unknown" else ""
+F = ["urutan", "chapter", "panel", "urut_panel", "bubble_id", "jenis_kotak", "pembicara", "figuran_id", "tipe", "teks",
      "layar", "label_asli", "teks_ocr_asli", "teks_dikoreksi", "teks_ragu", "catatan"]
 with open(OUT / "dialog_final.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=F); w.writeheader(); w.writerows({k: r[k] for k in F} for r in keep)

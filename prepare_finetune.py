@@ -21,9 +21,18 @@ SFX = {"sfx", "ringtone", "phone ringtone", "games", "(efek suara)", "(efek suar
 
 
 
-def load_names(path="output/pass2/names.json"):
+# salah ketik label manual -> nama baku
+ALIAS = {"박동2": "박동", "지황규": "황규", "송세나\\": "송세나", "설민수'dad": "설민수's dad", "설민수'mom": "설민수's mom"}
+# tokoh bernama = label manual berupa nama Hangul ("박미진") atau keluarga tokoh ("설민수's mom")
+NAMED = re.compile(r"^[가-힣]{2,4}(?:'s (?:mom|dad))?$")
+
+
+def load_names(path="output/pass2/names.json", labels="annotations/manual_labels.csv"):
     p = Path(path)
     base = {v for v in json.loads(p.read_text(encoding="utf-8"))["cluster_names"].values() if v} if p.exists() else set()
+    if Path(labels).exists():   # roster lama names.json tidak memuat tokoh yang muncul belakangan (박미진, 최기량, ...)
+        base |= {s for r in csv.DictReader(open(labels, encoding="utf-8-sig"))
+                 if NAMED.match(s := ALIAS.get(r["speaker"].strip(), r["speaker"].strip()))}
     return base | NEW_NAMES
 
 
@@ -32,6 +41,7 @@ NAMES = load_names()
 
 def canon(s):
     s = (s or "").strip()
+    s = ALIAS.get(s, s)
     low = s.lower()
     if not s or s == "Bukan dialog":
         return None
@@ -42,7 +52,7 @@ def canon(s):
         return m.group(0)
     if low in SFX:
         return "SFX"
-    if low.startswith(("narration", "naration")) or s in NARR:
+    if low.startswith(("narration", "naration")) or low in NARR or low in ("judul", "titile"):
         return "Narration"
     return "Unknown"            # unknown / npc / figuran / "Unknown (ciri)": pembicara bukan tokoh bernama
 
