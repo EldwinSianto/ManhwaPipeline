@@ -1,0 +1,369 @@
+"""
+train_ident.py — pengenal tokoh DL: crop kotak tokoh MAGI -> nama (untuk petunjuk nama ke VLM).
+
+Label kotak: nama cluster wajah (ch006-060, sudah dicek) + label otomatis weak_assoc.py (kotak pembicara yang namanya
+diketahui dari label manual). Kotak dengan label otomatis yang saling bertentangan dibuang.
+Kelas "lain" (figuran / tak dikenal, supaya figuran tidak dipaksa jadi tokoh bernama): kotak cluster anon (ch006-060) +
+kotak yang dipilih model asosiasi (yakin >= 0,9, assoc_data/pred_*.jsonl) untuk balon berlabel Figuran/Unknown, kecuali
+kotak itu sudah punya nama.
+Uji = chapter ch%5==0 + ch173 (sama dengan assoc); val = chapter latih berakhiran 3.
+Pembanding: kecocokan galeri (embedder MAGI, galeri chapter yang sama dikeluarkan).
+
+  .venv-vlm\\Scripts\\python train_ident.py linear     # pembanding cepat: klasifier linear di atas embedding MAGI
+  .venv-vlm\\Scripts\\python train_ident.py train      # fine-tune ConvNeXt-T -> assoc_data/ident_convnext.pt
+  .venv-vlm\\Scripts\\python train_ident.py eval
+  .venv-vlm\\Scripts\\python train_ident.py label --out assoc_data/ident_convnext_lain.pt
+        # nama + keyakinan untuk SEMUA kotak MAGI -> assoc_data/ident_pred.json {"ch|panel|i": [nama, yakin, sumber]}
+        # sumber "klasifier": nama kelas + keyakinan softmax (seperti sebelumnya, termasuk yang tidak yakin).
+        # sumber "katalog" (hanya dengan --katalog, EKSPERIMEN): tokoh BARU (bukan kelas klasifier) dari katalog; yakin = kemiripan MAGI ke prototipenya.
+        #   Dipakai hanya kalau klasifier tidak yakin (< --yakin atau 'lain') DAN kotak lebih mirip ke prototipe tokoh
+        #   baru daripada ke tokoh lama terdekat (rata-rata top-3). Sudah lolos aturan -> pakai tanpa ambang lagi.
+        # Katalog = characters/galeri.json + kotak berlabel, hanya dari chapter latih/val (chapter uji tidak bocor).
+        # Tokoh baru: tambahkan 3-10 gambar ke galeri.json, lalu `embed_boxes.py --galeri` (.venv-magi), lalu label.
+        # Sekitar 15 kotak berlabel -> latih ulang supaya tokoh itu jadi kelas.
+        # Mati secara bawaan: di data penuh 9/9 kotak berlabel figuran yang dinamai katalog ternyata salah orang
+        # (dicek pengguna, annotations/cek_katalog_figuran); katalog dari label otomatis tokoh jarang masih kotor.
+  .venv-vlm\\Scripts\\python train_ident.py koreksi --tebakan finetune_scene_v3/eval_32B_v3_seq.jsonl
+        # aturan pascaproses: kotak pilihan model asosiasi (yakin >= 0,9) + nama pengenal (yakin >= 0,7) menggantikan
+        # tebakan 32B -> <tebakan>_koreksi.jsonl (format sama; pred_32b = tebakan asli, koreksi = nama pengganti/null).
+        # Butuh assoc_data/{train,test}.jsonl + pred_*.jsonl + ident_pred.json untuk chapter itu. Uji ch006-217:
+        # seq 68,5 -> 70,4%, gold 75,7 -> 77,0%; di blok chapter yang tak pernah dilatih manfaatnya ~0.
+"""
+import argparse, json, random, time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torchvision
+import torchvision.transforms as T
+from PIL import Image
+
+NON_NAME = ("UNK", "anon", "None", "Unknown", "Figuran")
+D = Path("assoc_data")
+S = 224
+MIN_N = 15                                   # nama dengan < MIN_N kotak latih tidak jadi kelas
+LAIN = "lain"
+HOLD = None                                  # (awal, akhir): blok chapter utuh yang dikeluarkan dari latih -> uji
+
+
+def labels():
+    lab = {}
+    for f in sorted(Path("output_speaker_vf").glob("ch*.json")):
+        if f.stem > "ch060":
+            continue
+        for j, p in enumerate(json.loads(f.read_text(encoding="utf-8"))["panels"]):
+            for i, m in enumerate(p.get("magi_characters") or []):
+                n = str(m.get("name"))
+                if not n.startswith(NON_NAME):
+                    lab[(f.stem, j, i)] = ("cluster", n)
+    weak = {}
+    for s in ("train", "test"):
+        for r in map(json.loads, open(D / f"{s}.jsonl", encoding="utf-8")):
+            t = r.get("target_weak")
+            if r["target"] is None and t is not None and t >= 0:
+                for j, i in r["orig"][t]:
+                    weak.setdefault((r["chapter"], j, i), set()).add(r["speaker"])
+    for k, v in weak.items():
+        if len(v) == 1 and k not in lab:
+            lab[k] = ("weak", next(iter(v)))
+    for f in sorted(Path("output_speaker_vf").glob("ch*.json")):
+        if f.stem > "ch060":
+            continue
+        for j, p in enumerate(json.loads(f.read_text(encoding="utf-8"))["panels"]):
+            for i, m in enumerate(p.get("magi_characters") or []):
+                if str(m.get("name")).startswith("anon"):
+                    lab[(f.stem, j, i)] = ("anon", LAIN)
+    for s in ("train", "test"):
+        rows = {r["id"]: r for r in map(json.loads, open(D / f"{s}.jsonl", encoding="utf-8"))}
+        for p in map(json.loads, open(D / f"pred_{s}.jsonl", encoding="utf-8")):
+            r = rows[p["id"]]
+            if r["speaker"] in ("Figuran", "Unknown") and p["pred"] >= 0 and p["conf"] >= 0.9:
+                for j, i in r["orig"][p["pred"]]:
+                    if (r["chapter"], j, i) not in lab:
+                        lab[(r["chapter"], j, i)] = ("figuran", LAIN)
+    return lab
+
+
+def split(ch):
+    if HOLD and HOLD[0] <= ch <= HOLD[1]:
+        return "test"
+    n = int(ch[2:])
+    return "test" if n % 5 == 0 or ch == "ch173" else "val" if n % 10 == 3 else "train"
+
+
+def data():
+    lab = labels()
+    tr_counts = Counter(n for k, (_, n) in lab.items() if split(k[0]) == "train")
+    classes = sorted(n for n, c in tr_counts.items() if c >= MIN_N)
+    boxes = {}
+    for f in sorted(Path("output_speaker_vf").glob("ch*.json")):
+        for j, p in enumerate(json.loads(f.read_text(encoding="utf-8"))["panels"]):
+            for i, m in enumerate(p.get("magi_characters") or []):
+                boxes[(f.stem, j, i)] = (p["panel"], m["box"])
+    items = [{"key": list(k), "panel": boxes[k][0], "box": boxes[k][1], "name": n, "src": s, "split": split(k[0])}
+             for k, (s, n) in lab.items() if n in classes and k in boxes]
+    return items, classes
+
+
+class DS(torch.utils.data.Dataset):
+    def __init__(self, items, classes, train=False):
+        self.items, self.cls, self.train = items, {c: i for i, c in enumerate(classes)}, train
+        norm = T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+        self.tf = T.Compose([T.RandomResizedCrop(S, scale=(0.6, 1), ratio=(0.75, 1.33)), T.RandomHorizontalFlip(),
+                             T.ColorJitter(0.3, 0.3, 0.3, 0.05), T.RandomGrayscale(0.2), T.ToTensor(), norm]) if train \
+            else T.Compose([T.ToTensor(), norm])
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        it = self.items[i]
+        im = Image.open(Path("panels") / it["key"][0] / it["panel"]).convert("RGB")
+        x1, y1, x2, y2 = it["box"]
+        c = im.crop((max(0, int(x1)), max(0, int(y1)), min(im.width, int(x2)), min(im.height, int(y2))))
+        w, h = c.size                                     # letterbox ke persegi putih (bentuk tubuh tidak diregangkan)
+        sq = Image.new("RGB", (max(w, h), max(w, h)), "white")
+        sq.paste(c, ((max(w, h) - w) // 2, (max(w, h) - h) // 2))
+        sq = sq.resize((S, S)) if not self.train else sq.resize((int(S * 1.15), int(S * 1.15)))
+        return self.tf(sq), self.cls[it["name"]], i
+
+
+def model(n, pretrained=True):
+    m = torchvision.models.convnext_tiny(weights="IMAGENET1K_V1" if pretrained else None)
+    m.classifier[2] = nn.Linear(m.classifier[2].in_features, n)
+    return m
+
+
+def report(items, classes, prob, title):
+    """akurasi + presisi/cakupan pada ambang keyakinan, dipisah sumber label."""
+    pred = prob.argmax(1); conf = prob.max(1)
+    y = np.array([classes.index(it["name"]) for it in items])
+    src = np.array([it["src"] for it in items]); ch = np.array([it["key"][0] for it in items])
+    print(f"\n=== {title} ===")
+    for name, sel in [("cluster ch010-060 (sudah dicek)", src == "cluster"), ("label otomatis ch061+", (src == "weak") & (ch >= "ch061"))]:
+        if not sel.any():
+            continue
+        acc = (pred[sel] == y[sel]).mean()
+        line = f"  {name}: {sel.sum()} kotak, benar {acc:.1%} |"
+        for t in (0.5, 0.7, 0.9):
+            m = sel & (conf >= t)
+            line += f" yakin>={t}: {(pred[m] == y[m]).mean():.1%} ({m.sum() / sel.sum():.0%})"
+        print(line)
+    li = classes.index(LAIN) if LAIN in classes else -1
+    for name, sel in [("figuran (cluster anon)", src == "anon"), ("figuran (balon Figuran/Unknown)", src == "figuran")]:
+        if sel.any():
+            print(f"  {name}: {sel.sum()} kotak | ditebak 'lain' {(pred[sel] == li).mean():.0%} | diberi nama tokoh "
+                  f"yakin>=0.5: {((pred[sel] != li) & (conf[sel] >= 0.5)).mean():.0%}, >=0.7: {((pred[sel] != li) & (conf[sel] >= 0.7)).mean():.0%}")
+    sel = src == "cluster"
+    print(f"  tokoh bernama (cluster) salah ditebak 'lain': {(pred[sel] == li).mean():.1%}")
+    per = Counter(y[sel]); ok = Counter(y[sel & (pred == y)])
+    print("  per tokoh (cluster, >=15 kotak):", ", ".join(f"{classes[c]} {ok[c] / k:.0%}/{k}" for c, k in per.most_common() if k >= 15))
+
+
+def katalog_pred(classes, lab, keys, prob, yakin):
+    """tokoh baru lewat katalog embedding MAGI (embed_boxes.py) -> {indeks kotak: (nama, kemiripan)}."""
+    E = np.load(D / "box_emb.npy")
+    bkey = {tuple(k): n for n, k in enumerate(json.load(open(D / "box_index.json", encoding="utf-8")))}
+    mu = E.mean(0)
+    nrm = lambda x: (x - mu) / np.linalg.norm(x - mu, axis=1, keepdims=True)
+    E = nrm(E)
+    G = nrm(np.load(D / "gal_emb.npy")); gidx = json.load(open(D / "gal_index.json", encoding="utf-8"))
+    vecs, names = [], []                                # entri katalog, hanya chapter latih/val
+    for k, (src, n) in lab.items():
+        if src in ("cluster", "weak") and n != LAIN and k in bkey and split(k[0]) != "test":
+            vecs.append(E[bkey[k]]); names.append(n)
+    for g, (n, ch, _) in zip(G, gidx):
+        if not n.startswith(NON_NAME) and split(ch) != "test":
+            vecs.append(g); names.append(n)
+    V, names = np.array(vecs), np.array(names)
+    old = np.isin(names, classes)
+    new_names = sorted(set(names[~old]))
+    if not new_names:
+        return {}
+    Pn = np.stack([V[names == n].mean(0) for n in new_names]); Pn /= np.linalg.norm(Pn, axis=1, keepdims=True)
+    Vo = V[old]
+    li = classes.index(LAIN)
+    q = [z for z, k in enumerate(keys) if tuple(k) in bkey and (prob[z].argmax() == li or prob[z].max() < yakin)]
+    out = {}
+    for a in range(0, len(q), 2048):
+        zs = q[a:a + 2048]
+        X = E[[bkey[tuple(keys[z])] for z in zs]]
+        s_new = X @ Pn.T
+        s_old = np.sort(X @ Vo.T, 1)[:, -3:].mean(1)               # tokoh lama terdekat
+        for z, sn, so in zip(zs, s_new, s_old):
+            b = sn.argmax()
+            if sn[b] > so:
+                out[z] = (str(new_names[b]), float(sn[b]))
+    cnt = Counter(names[~old])
+    print(f"katalog: {len(new_names)} tokoh baru ({', '.join(f'{n} {cnt[n]}' for n in new_names)}) | "
+          f"{len(Vo)} entri tokoh lama | {len(q)} kotak tidak yakin dicek", flush=True)
+    return out
+
+
+def koreksi(a):
+    """aturan pascaproses ke tebakan 32B: kotak tokoh yang dipilih model asosiasi (yakin >= --yakin_assoc) dan diberi
+    nama oleh pengenal (klasifier yakin >= --yakin, atau katalog) menggantikan tebakan 32B kalau berbeda."""
+    from prepare_finetune import canon
+    bad = ("Unknown", "Narration", "SFX", "Figuran", LAIN, None)
+    ip = json.load(open(a.pred_out, encoding="utf-8"))
+    rows, pa = {}, {}
+    for s in ("train", "test"):
+        rows.update({r["id"]: r for r in map(json.loads, open(D / f"{s}.jsonl", encoding="utf-8"))})
+        pa.update({r["id"]: r for r in map(json.loads, open(D / f"pred_{s}.jsonl", encoding="utf-8"))})
+    src = Path(a.tebakan)
+    dst = Path(a.hasil) if a.hasil else src.with_name(src.stem + "_koreksi.jsonl")
+    st = Counter()
+    with open(dst, "w", encoding="utf-8") as f:
+        for l in open(src, encoding="utf-8"):
+            if not l.strip():
+                continue
+            e = json.loads(l)
+            e["pred_32b"], e["koreksi"] = e["pred"], None
+            r, p = rows.get(e["id"]), pa.get(e["id"])
+            st["balon"] += 1
+            if r is not None and p is not None:
+                st["ada data kotak"] += 1
+                if p["pred"] >= 0 and p["conf"] >= a.yakin_assoc:
+                    best = None
+                    for j, i in r["orig"][p["pred"]]:
+                        nm, c, sumber = ip[f"{r['chapter']}|{j}|{i}"]
+                        if nm != LAIN and (sumber == "katalog" or c >= a.yakin) and (best is None or c > best[1]):
+                            best = (canon(nm), c)
+                    if best and best[0] not in bad and best[0] != e["pred"]:
+                        e["pred"] = e["koreksi"] = best[0]
+                        st["diganti"] += 1
+            if "target" in e and e["target"] not in (None, "UNK"):
+                st["berlabel"] += 1
+                st["benar 32B"] += e["pred_32b"] == e["target"]
+                st["benar koreksi"] += e["pred"] == e["target"]
+                st["di chapter latih"] += r is not None and split(r["chapter"]) != "test"
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    print(f"{st['balon']} balon | ada data kotak {st['ada data kotak']} | diganti {st['diganti']} -> {dst}")
+    if st["berlabel"]:
+        n = st["berlabel"]
+        print(f"  akurasi terhadap label: 32B {st['benar 32B'] / n:.1%} -> koreksi {st['benar koreksi'] / n:.1%}  "
+              + (f"(perhatian: {st['di chapter latih']} balon di chapter latih pengenal/asosiasi -> terlalu optimis)"
+                 if st["di chapter latih"] else "(semua di chapter uji)"))
+
+
+def gallery_baseline(items, classes):
+    import sys
+    sys.argv = ["weak_assoc.py"]
+    g = {}
+    exec(open("weak_assoc.py", encoding="utf-8").read().split("rows = {s:")[0], g)
+    prob = np.zeros((len(items), len(classes)), dtype=np.float32)
+    for n, it in enumerate(items):
+        k = g["key"].get(tuple(it["key"]))
+        if k is None:
+            continue
+        s = g["box_scores"](it["key"][0], [k], True)[0]
+        for z, nm in enumerate(g["IDS"]):
+            if nm in classes:
+                prob[n, classes.index(nm)] = s[z]
+    e = np.exp((prob - prob.max(1, keepdims=True)) * 20)            # skor -> pseudo-prob hanya untuk ambang
+    return e / e.sum(1, keepdims=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["linear", "train", "eval", "label", "koreksi"])
+    ap.add_argument("--epochs", type=int, default=12)
+    ap.add_argument("--bs", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--out", default=str(D / "ident_convnext.pt"))
+    ap.add_argument("--hold", help="blok chapter uji utuh, mis. ch191-ch217")
+    ap.add_argument("--pred_out", default=str(D / "ident_pred.json"))
+    ap.add_argument("--yakin", type=float, default=0.7, help="label: di bawah ini klasifier dianggap tidak yakin")
+    ap.add_argument("--katalog", action="store_true", help="label: aktifkan langkah katalog tokoh baru (eksperimen)")
+    ap.add_argument("--tebakan", help="koreksi: jsonl tebakan 32B (scene_eval.py, mode seq/gold/infer)")
+    ap.add_argument("--hasil", help="koreksi: jsonl keluaran (default: <tebakan>_koreksi.jsonl)")
+    ap.add_argument("--yakin_assoc", type=float, default=0.9, help="koreksi: keyakinan minimal model asosiasi")
+    a = ap.parse_args()
+    global HOLD
+    HOLD = tuple(a.hold.split("-")) if a.hold else None
+    if a.cmd == "koreksi":
+        koreksi(a)
+        return
+    items, classes = data()
+    if a.cmd == "label":
+        ck = torch.load(a.out, map_location="cuda")
+        net = model(len(ck["classes"]), pretrained=False).to("cuda"); net.load_state_dict(ck["state"])
+        allb = [{"key": [f.stem, j, i], "panel": p["panel"], "box": m["box"], "name": ck["classes"][0]}
+                for f in sorted(Path("output_speaker_vf").glob("ch*.json"))
+                for j, p in enumerate(json.loads(f.read_text(encoding="utf-8"))["panels"])
+                for i, m in enumerate(p.get("magi_characters") or [])]
+        prob = predict(net, allb, ck["classes"], "cuda")
+        kat = {} if not a.katalog else katalog_pred(ck["classes"], labels(), [it["key"] for it in allb], prob, a.yakin)
+        out = {}
+        for z, (it, q) in enumerate(zip(allb, prob)):
+            out["|".join(map(str, it["key"]))] = [kat[z][0], round(kat[z][1], 4), "katalog"] if z in kat else \
+                [ck["classes"][int(q.argmax())], round(float(q.max()), 4), "klasifier"]
+        print("dinamai lewat katalog:", dict(Counter(v[0] for v in out.values() if v[2] == "katalog").most_common()))
+        json.dump(out, open(a.pred_out, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"{len(out)} kotak -> {a.pred_out}")
+        return
+    sp = {s: [it for it in items if it["split"] == s] for s in ("train", "val", "test")}
+    print(f"{len(classes)} kelas | latih {len(sp['train'])} | val {len(sp['val'])} | uji {len(sp['test'])} "
+          f"(cluster {sum(it['src'] == 'cluster' for it in sp['test'])})", flush=True)
+    dev = "cuda"
+    if a.cmd == "linear":
+        E = np.load(D / "box_emb.npy")
+        key = {tuple(k): n for n, k in enumerate(json.load(open(D / "box_index.json", encoding="utf-8")))}
+        X = {s: torch.tensor(E[[key[tuple(it["key"])] for it in sp[s]]]) for s in sp}
+        Y = {s: torch.tensor([classes.index(it["name"]) for it in sp[s]]) for s in sp}
+        lin = nn.Linear(X["train"].shape[1], len(classes))
+        opt = torch.optim.AdamW(lin.parameters(), lr=1e-2, weight_decay=1e-3)
+        for _ in range(500):
+            loss = F.cross_entropy(lin(X["train"] * 10), Y["train"]); opt.zero_grad(); loss.backward(); opt.step()
+        with torch.no_grad():
+            report(sp["test"], classes, lin(X["test"] * 10).softmax(1).numpy(), "linear di atas embedding MAGI")
+        report(sp["test"], classes, gallery_baseline(sp["test"], classes), "pembanding galeri (kNN, tanpa latih)")
+        return
+    if a.cmd == "train":
+        net = model(len(classes)).to(dev).to(memory_format=torch.channels_last)
+        cnt = Counter(it["name"] for it in sp["train"])
+        w = torch.tensor([(len(sp["train"]) / len(classes) / cnt[c]) ** 0.5 for c in classes], device=dev)   # kelas jarang diberi bobot
+        dl = torch.utils.data.DataLoader(DS(sp["train"], classes, True), batch_size=a.bs, shuffle=True, num_workers=6,
+                                         drop_last=True, persistent_workers=True)
+        opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=0.05)
+        sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.epochs * len(dl), pct_start=0.1)
+        best, t0 = -1, time.time()
+        for ep in range(a.epochs):
+            net.train()
+            for x, y, _ in dl:
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    out = net(x.to(dev, memory_format=torch.channels_last))
+                loss = F.cross_entropy(out.float(), y.to(dev), weight=w, label_smoothing=0.1)
+                opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+            prob = predict(net, sp["val"], classes, dev)
+            v = (prob.argmax(1) == np.array([classes.index(it["name"]) for it in sp["val"]])).mean()
+            print(f"== epoch {ep + 1}: val {v:.1%} | loss {loss.item():.3f} | {(time.time() - t0) / 60:.1f} menit", flush=True)
+            if v > best:
+                best = v
+                torch.save({"state": net.state_dict(), "classes": classes}, a.out)
+        print(f"selesai; val terbaik {best:.1%}", flush=True)
+    ck = torch.load(a.out, map_location=dev)
+    net = model(len(ck["classes"]), pretrained=False).to(dev); net.load_state_dict(ck["state"])
+    prob = predict(net, sp["test"], classes, dev)
+    report(sp["test"], classes, prob, "uji " + Path(a.out).stem)
+    if HOLD:
+        blk = np.array([HOLD[0] <= it["key"][0] <= HOLD[1] for it in sp["test"]])
+        for nm, m in ((f"blok {a.hold} saja", blk), ("chapter uji di luar blok", ~blk)):
+            report([it for it, b in zip(sp["test"], m) if b], classes, prob[m], nm)
+
+
+def predict(net, items, classes, dev):
+    net.eval()
+    dl = torch.utils.data.DataLoader(DS(items, classes), batch_size=128, num_workers=6)
+    out = []
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+        for x, _, _ in dl:
+            out.append(net(x.to(dev)).float().softmax(1).cpu().numpy())
+    return np.vstack(out)
+
+
+if __name__ == "__main__":
+    main()

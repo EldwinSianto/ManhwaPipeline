@@ -1,0 +1,82 @@
+latih 8028 | val 1161 | target: Counter({'kotak': 6740, 'null': 1288})
+ep 1 langkah 200/5010 | loss 0.9149 | 0.29 s/langkah
+ep 1 langkah 400/5010 | loss 0.8041 | 0.23 s/langkah
+== epoch 1: val 74.3% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 2 langkah 600/5010 | loss 0.6686 | 0.24 s/langkah
+ep 2 langkah 800/5010 | loss 0.6132 | 0.22 s/langkah
+ep 2 langkah 1000/5010 | loss 0.6013 | 0.20 s/langkah
+== epoch 2: val 80.7% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 3 langkah 1200/5010 | loss 0.5410 | 0.21 s/langkah
+ep 3 langkah 1400/5010 | loss 0.5393 | 0.20 s/langkah
+== epoch 3: val 79.2% (MAGI 59.3%)
+ep 4 langkah 1600/5010 | loss 0.5075 | 0.21 s/langkah
+ep 4 langkah 1800/5010 | loss 0.4477 | 0.20 s/langkah
+ep 4 langkah 2000/5010 | loss 0.4887 | 0.19 s/langkah
+== epoch 4: val 80.8% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 5 langkah 2200/5010 | loss 0.3876 | 0.20 s/langkah
+ep 5 langkah 2400/5010 | loss 0.3788 | 0.20 s/langkah
+== epoch 5: val 81.1% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 6 langkah 2600/5010 | loss 0.3217 | 0.20 s/langkah
+ep 6 langkah 2800/5010 | loss 0.2948 | 0.20 s/langkah
+ep 6 langkah 3000/5010 | loss 0.2943 | 0.19 s/langkah
+== epoch 6: val 81.7% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 7 langkah 3200/5010 | loss 0.2072 | 0.20 s/langkah
+ep 7 langkah 3400/5010 | loss 0.2117 | 0.19 s/langkah
+== epoch 7: val 82.7% (MAGI 59.3%)
+   disimpan -> assoc_data/assoc_resnet34_weak.pt
+ep 8 langkah 3600/5010 | loss 0.1273 | 0.20 s/langkah
+ep 8 langkah 3800/5010 | loss 0.1424 | 0.19 s/langkah
+ep 8 langkah 4000/5010 | loss 0.1367 | 0.19 s/langkah
+== epoch 8: val 82.4% (MAGI 59.3%)
+ep 9 langkah 4200/5010 | loss 0.0746 | 0.19 s/langkah
+ep 9 langkah 4400/5010 | loss 0.0990 | 0.19 s/langkah
+== epoch 9: val 82.1% (MAGI 59.3%)
+ep 10 langkah 4600/5010 | loss 0.0876 | 0.19 s/langkah
+ep 10 langkah 4800/5010 | loss 0.0712 | 0.19 s/langkah
+ep 10 langkah 5000/5010 | loss 0.0632 | 0.19 s/langkah
+== epoch 10: val 82.3% (MAGI 59.3%)
+selesai; val terbaik 82.7%
+
+=== uji assoc_resnet34_weak (658 balon) ===
+model        : 624/658 = 94.8%
+pembanding MAGI: 534/658 = 81.2%
+  target kotak  model 211/228 = 92.5%        | MAGI 127/228 = 55.7%
+  target null   model 413/430 = 96.0%        | MAGI 407/430 = 94.7%
+  >=1 kotak     model 233/267 = 87.3%        | MAGI 143/267 = 53.6%
+  1 kotak       model 104/116 = 89.7%        | MAGI 80/116 = 69.0%
+  2 kotak       model 66/76 = 86.8%          | MAGI 33/76 = 43.4%
+  >=3 kotak     model 63/75 = 84.0%          | MAGI 30/75 = 40.0%
+  ch010-060     model 348/380 = 91.6%        | MAGI 263/380 = 69.2%
+  ch061+        model 276/278 = 99.3%        | MAGI 271/278 = 97.5%
+  ch173         model 14/14 = 100.0%         | MAGI 14/14 = 100.0%
+
+=== uji assoc_resnet34_weak (+ target otomatis) (2472 balon) ===
+model        : 2104/2472 = 85.1%
+pembanding MAGI: 1626/2472 = 65.8%
+  target kotak  model 1552/1785 = 86.9%      | MAGI 1177/1785 = 65.9%
+  target null   model 552/687 = 80.3%        | MAGI 449/687 = 65.4%
+  >=1 kotak     model 1713/2081 = 82.3%      | MAGI 1235/2081 = 59.3%
+  1 kotak       model 778/910 = 85.5%        | MAGI 633/910 = 69.6%
+  2 kotak       model 584/700 = 83.4%        | MAGI 395/700 = 56.4%
+  >=3 kotak     model 351/471 = 74.5%        | MAGI 207/471 = 43.9%
+  ch010-060     model 610/705 = 86.5%        | MAGI 450/705 = 63.8%
+  ch061+        model 1494/1767 = 84.6%      | MAGI 1176/1767 = 66.6%
+  ch173         model 32/44 = 72.7%          | MAGI 29/44 = 65.9%
+
+=== uji assoc_resnet34 (+ target otomatis) (2472 balon) ===
+model        : 1703/2472 = 68.9%
+pembanding MAGI: 1626/2472 = 65.8%
+  target kotak  model 1275/1785 = 71.4%      | MAGI 1177/1785 = 65.9%
+  target null   model 428/687 = 62.3%        | MAGI 449/687 = 65.4%
+  >=1 kotak     model 1312/2081 = 63.0%      | MAGI 1235/2081 = 59.3%
+  1 kotak       model 700/910 = 76.9%        | MAGI 633/910 = 69.6%
+  2 kotak       model 418/700 = 59.7%        | MAGI 395/700 = 56.4%
+  >=3 kotak     model 194/471 = 41.2%        | MAGI 207/471 = 43.9%
+  ch010-060     model 510/705 = 72.3%        | MAGI 450/705 = 63.8%
+  ch061+        model 1193/1767 = 67.5%      | MAGI 1176/1767 = 66.6%
+  ch173         model 32/44 = 72.7%          | MAGI 29/44 = 65.9%

@@ -1,0 +1,22 @@
+26 kelas | latih 6195 | val 910 | uji 1736 (cluster 301)
+== epoch 1: val 68.6% | loss 2.584 | 1.1 menit
+== epoch 2: val 77.9% | loss 1.790 | 1.7 menit
+== epoch 3: val 83.3% | loss 1.565 | 2.3 menit
+== epoch 4: val 84.6% | loss 1.376 | 2.9 menit
+== epoch 5: val 85.6% | loss 1.670 | 3.4 menit
+== epoch 6: val 85.2% | loss 1.456 | 4.0 menit
+== epoch 7: val 86.3% | loss 1.342 | 4.6 menit
+== epoch 8: val 86.2% | loss 1.300 | 5.2 menit
+== epoch 9: val 86.5% | loss 1.359 | 5.8 menit
+== epoch 10: val 87.4% | loss 1.202 | 6.4 menit
+== epoch 11: val 87.0% | loss 1.435 | 6.9 menit
+== epoch 12: val 87.0% | loss 1.229 | 7.5 menit
+selesai; val terbaik 87.4%
+
+=== uji ident_convnext_lain ===
+  cluster ch010-060 (sudah dicek): 301 kotak, benar 90.0% | yakin>=0.5: 94.3% (93%) yakin>=0.7: 96.3% (72%) yakin>=0.9: 86.7% (5%)
+  label otomatis ch061+: 974 kotak, benar 87.9% | yakin>=0.5: 94.0% (86%) yakin>=0.7: 97.2% (62%) yakin>=0.9: 100.0% (4%)
+  figuran (cluster anon): 32 kotak | ditebak 'lain' 72% | diberi nama tokoh yakin>=0.5: 19%, >=0.7: 12%
+  figuran (balon Figuran/Unknown): 212 kotak | ditebak 'lain' 55% | diberi nama tokoh yakin>=0.5: 20%, >=0.7: 8%
+  tokoh bernama (cluster) salah ditebak 'lain': 2.0%
+  per tokoh (cluster, >=15 kotak): 양진수 97%/61, 지수원 83%/53, 설효림 91%/47, 이리나 95%/38, 박동 96%/24
