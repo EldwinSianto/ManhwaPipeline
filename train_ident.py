@@ -28,6 +28,19 @@ Pembanding: kecocokan galeri (embedder MAGI, galeri chapter yang sama dikeluarka
         # tebakan 32B -> <tebakan>_koreksi.jsonl (format sama; pred_32b = tebakan asli, koreksi = nama pengganti/null).
         # Butuh assoc_data/{train,test}.jsonl + pred_*.jsonl + ident_pred.json untuk chapter itu. Uji ch006-217:
         # seq 68,5 -> 70,4%, gold 75,7 -> 77,0%; di blok chapter yang tak pernah dilatih manfaatnya ~0.
+  .venv-vlm\\Scripts\\python train_ident.py chapter --ch ch218-ch220 --out assoc_data/ident_convnext_lain.pt
+        # kenali semua tokoh di chapter (butuh MAGI di output_speaker_vf + embed_boxes.py untuk chapter itu):
+        # 1) kotak per chapter dikelompokkan (ConvNeXt + MAGI; satu panel = orang berbeda), kelompok dinamai lewat
+        #    voting kotak yang yakin; 2) kelompok tak dikenal -> galeri tokoh baru otomatis (aktif setelah muncul di 2
+        #    chapter). Galeri disimpan (assoc_data/galeri_baru.json/.npz) dan dipakai lagi di chapter berikutnya.
+        # -> assoc_data/ident_chapter.json (format sama dengan ident_pred.json; sumber klasifier/kelompok/galeri#N)
+        #    + annotations/galeri_baru/lembar_*.png + nama_galeri.csv: isi kolom nama (nama sama = digabung,
+        #    "figuran" = figuran), lalu jalankan `chapter` lagi (tanpa --ch pun boleh) supaya nama dipakai.
+        # Chapter yang sudah dibaca dilewati. Uji ch191-217 (5 tokoh disembunyikan): tokoh baru tertangkap 46%,
+        # salah nama 23%, kemurnian galeri 92%, ~1,7 galeri per chapter untuk dinamai. Galeri mirip tidak digabung
+        # otomatis dan tidak dinamai tokoh lama secara otomatis (keduanya memperburuk di uji).
+        # `koreksi --pred_out assoc_data/ident_chapter.json` hanya memakai nama sumber klasifier: di uji blok, nama
+        # galeri/kelompok yang menimpa 32B lebih sering merusak (galeri: 14 diganti, 1 jadi benar, 8 tadinya benar).
 """
 import argparse, json, random, time
 from collections import Counter
@@ -47,6 +60,10 @@ S = 224
 MIN_N = 15                                   # nama dengan < MIN_N kotak latih tidak jadi kelas
 LAIN = "lain"
 HOLD = None                                  # (awal, akhir): blok chapter utuh yang dikeluarkan dari latih -> uji
+KLP_JARAK, KLP_SUARA = 0.5, 0.6              # chapter: jarak kelompok maksimal; porsi suara minimal untuk nama tokoh
+GAL_COCOK, GAL_MIN, GAL_N = 0.6, 3, 60       # chapter: kemiripan masuk galeri; kotak minimal galeri baru; entri terbaru
+PUSAT_MIN = 1500                             # chapter: kotak minimal run pertama untuk pusat embedding
+FIGURAN_KATA = ("figuran", "lain", "-")      # isian kolom nama galeri yang berarti figuran
 
 
 def labels():
@@ -229,7 +246,10 @@ def koreksi(a):
                 if p["pred"] >= 0 and p["conf"] >= a.yakin_assoc:
                     best = None
                     for j, i in r["orig"][p["pred"]]:
-                        nm, c, sumber = ip[f"{r['chapter']}|{j}|{i}"]
+                        nm, c, *sumber = ip.get(f"{r['chapter']}|{j}|{i}", (LAIN, 0, ""))
+                        sumber = sumber[0] if sumber else "klasifier"       # format lama: [nama, yakin]
+                        if sumber not in ("klasifier", "katalog"):
+                            continue                    # nama kelompok/galeri (perintah chapter) tidak menimpa 32B
                         if nm != LAIN and (sumber == "katalog" or c >= a.yakin) and (best is None or c > best[1]):
                             best = (canon(nm), c)
                     if best and best[0] not in bad and best[0] != e["pred"]:
@@ -247,6 +267,280 @@ def koreksi(a):
         print(f"  akurasi terhadap label: 32B {st['benar 32B'] / n:.1%} -> koreksi {st['benar koreksi'] / n:.1%}  "
               + (f"(perhatian: {st['di chapter latih']} balon di chapter latih pengenal/asosiasi -> terlalu optimis)"
                  if st["di chapter latih"] else "(semua di chapter uji)"))
+
+
+def avg_link(D, t):
+    """average linkage sampai jarak rata-rata antar kelompok > t. D: matriks jarak (n x n) -> label kelompok."""
+    n = len(D)
+    cl = {i: [i] for i in range(n)}
+    S = D.copy().astype(np.float64); np.fill_diagonal(S, np.inf)
+    act = list(range(n))
+    while len(act) > 1:
+        sub = S[np.ix_(act, act)]
+        k = np.argmin(sub); x, y = act[k // len(act)], act[k % len(act)]
+        if S[x, y] > t:
+            break
+        nx, ny = len(cl[x]), len(cl[y])
+        for c in act:
+            if c not in (x, y):
+                S[x, c] = S[c, x] = (S[x, c] * nx + S[y, c] * ny) / (nx + ny)
+        cl[x] += cl.pop(y); act.remove(y)
+        S[y, :] = S[:, y] = np.inf
+    lab = np.zeros(n, int)
+    for z, m in enumerate(cl.values()):
+        lab[m] = z
+    return lab
+
+
+def fitur(net, items, classes, dev):
+    """embedding ConvNeXt sebelum lapisan terakhir + probabilitas kelas."""
+    head, net.classifier[2] = net.classifier[2], nn.Identity()
+    net.eval()
+    dl = torch.utils.data.DataLoader(DS(items, classes), batch_size=128, num_workers=6)
+    out = []
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+        for x, _, _ in dl:
+            out.append(net(x.to(dev)).float().cpu().numpy())
+    net.classifier[2] = head
+    E = np.vstack(out)
+    with torch.no_grad():
+        P = (torch.tensor(E) @ head.weight.float().cpu().T + head.bias.float().cpu()).softmax(1).numpy()
+    return E, P
+
+
+def pilih_chapter(spec, ada):
+    """'ch191-ch217,ch220' -> chapter yang ada di output_speaker_vf."""
+    out = []
+    for part in (spec or "").split(","):
+        part = part.strip()
+        if "-" in part:
+            x, y = part.split("-")
+            out += [c for c in ada if x <= c <= y]
+        elif part:
+            out.append(part) if part in ada else print(f"PERINGATAN: {part} tidak ada di output_speaker_vf")
+    return sorted(set(out))
+
+
+def nama_galeri(G):
+    if not G["aktif"]:
+        return LAIN                                      # masih kandidat (baru di 1 chapter)
+    return G["nama"] or f"baru#{G['id']}"
+
+
+def chapter(a):
+    """langkah 1 + 2 (lihat docstring): kelompok per chapter + galeri tokoh baru yang disimpan antar-run."""
+    import csv
+    st_path = Path(a.galeri_baru).with_suffix(".json"); vec_path = st_path.with_suffix(".npz")
+    out_path = Path(a.hasil) if a.hasil else D / "ident_chapter.json"
+    sheet = Path(a.lembar); csv_path = sheet / "nama_galeri.csv"
+    for p in (st_path, out_path):
+        p.parent.mkdir(parents=True, exist_ok=True)
+    st = json.load(open(st_path, encoding="utf-8")) if st_path.exists() and not a.ulang else \
+        {"model": a.out, "chapters": [], "galeri": []}
+    if st["model"] != a.out:
+        print(f"PERINGATAN: galeri dibangun dengan {st['model']}, sekarang {a.out} (kemiripan bisa tidak sebanding)")
+    z = np.load(vec_path) if vec_path.exists() and not a.ulang else None
+    vec = {} if z is None else {str(k): (c, m) for k, c, m in zip(z["keys"], z["C"], z["M"])}
+    mu_c, mu_m = (None, None) if z is None else (z["mu_c"], z["mu_m"])
+    pred = json.load(open(out_path, encoding="utf-8")) if out_path.exists() and not a.ulang else {}
+
+    if csv_path.exists():                                # nama dari pengguna (dicocokkan id + kotak pertama)
+        n_nama = 0
+        for r in csv.DictReader(open(csv_path, encoding="utf-8-sig")):
+            g = int(r["galeri"])
+            if g >= len(st["galeri"]) or st["galeri"][g]["ent"][0] != r["kotak_pertama"]:
+                print(f"PERINGATAN: baris galeri {g} di {csv_path} tidak cocok dengan galeri tersimpan, dilewati")
+                continue
+            nm = r["nama"].strip()
+            nm = LAIN if nm.lower() in FIGURAN_KATA else nm or None
+            n_nama += st["galeri"][g]["nama"] != nm
+            st["galeri"][g]["nama"] = nm
+        print(f"nama galeri dari {csv_path}: {n_nama} berubah")
+
+    files = {f.stem: f for f in sorted(Path("output_speaker_vf").glob("ch*.json"))}
+    want = pilih_chapter(a.ch, list(files))
+    baru = [c for c in want if c not in st["chapters"]]
+    if len(baru) < len(want):
+        print(f"sudah dibaca, dilewati: {', '.join(c for c in want if c in st['chapters'])} (pakai --ulang untuk mulai dari awal)")
+    if baru:
+        if "ch173" in baru:
+            print("PERINGATAN: ch173 adalah chapter uji buta")
+        ck = torch.load(a.out, map_location="cuda"); cls = ck["classes"]; li = cls.index(LAIN)
+        net = model(len(cls), pretrained=False).to("cuda"); net.load_state_dict(ck["state"])
+        Em = np.load(D / "box_emb.npy")
+        bkey = {tuple(k): n for n, k in enumerate(json.load(open(D / "box_index.json", encoding="utf-8")))}
+        boxes = [{"key": [c, j, i], "panel": p["panel"], "box": m["box"], "name": cls[0]} for c in baru
+                 for j, p in enumerate(json.loads(files[c].read_text(encoding="utf-8"))["panels"])
+                 for i, m in enumerate(p.get("magi_characters") or [])]
+        F_, P = fitur(net, boxes, cls, "cuda")
+        if mu_c is None:                                 # pusat embedding dibekukan saat galeri pertama dibuat
+            if len(boxes) >= PUSAT_MIN:                  # dari chapter yang dibaca (uji: kemurnian 92% vs 88% sampel umum)
+                mu_c = F_.mean(0)
+            else:
+                allk = [(f.stem, p["panel"], m["box"]) for f in files.values()
+                        for p in json.loads(f.read_text(encoding="utf-8"))["panels"] for m in p.get("magi_characters") or []]
+                smp = random.Random(0).sample(allk, min(3000, len(allk)))
+                F0, _ = fitur(net, [{"key": [c, 0, 0], "panel": p, "box": b, "name": cls[0]} for c, p, b in smp], cls, "cuda")
+                mu_c = F0.mean(0)
+                print(f"PERINGATAN: run pertama hanya {len(boxes)} kotak (< {PUSAT_MIN}); pusat embedding dari sampel semua "
+                      f"chapter -> galeri sedikit kurang murni. Lebih baik run pertama >= ~10 chapter.")
+            mu_m = Em.mean(0)
+        Ec = (F_ - mu_c) / np.linalg.norm(F_ - mu_c, axis=1, keepdims=True)
+        M = np.zeros((len(boxes), Em.shape[1]), np.float32)
+        tanpa = 0
+        for n, b in enumerate(boxes):
+            k = bkey.get(tuple(b["key"]))
+            if k is None:
+                tanpa += 1
+            else:
+                v = Em[k] - mu_m; M[n] = v / np.linalg.norm(v)
+        if tanpa:
+            print(f"PERINGATAN: {tanpa}/{len(boxes)} kotak belum punya embedding MAGI (jalankan embed_boxes.py) -> "
+                  f"pengelompokan hanya memakai ConvNeXt untuk kotak itu")
+        keys = ["|".join(map(str, b["key"])) for b in boxes]
+        SIM = lambda x, y: 0.5 * (Ec[x] @ Ec[y].T) + 0.5 * (M[x] @ M[y].T)
+        conf, top = P.max(1), P.argmax(1)
+        stat = Counter()
+        for ch in baru:
+            ids = np.array([n for n, b in enumerate(boxes) if b["key"][0] == ch])
+            if len(ids) == 0:
+                st["chapters"].append(ch); continue
+            Dm = 1 - SIM(ids, ids)
+            pan = np.array([boxes[n]["key"][1] for n in ids])
+            Dm[pan[:, None] == pan[None, :]] += 1.0             # satu panel -> biasanya orang berbeda
+            np.fill_diagonal(Dm, 0)
+            L = avg_link(Dm, KLP_JARAK)
+            for c in sorted(set(L)):
+                mem = ids[L == c]
+                vote = Counter()
+                for n in mem:
+                    if conf[n] >= a.yakin:
+                        vote[top[n]] += conf[n]
+                known, share = None, 0
+                if vote:
+                    b, vb = vote.most_common(1)[0]
+                    share = vb / sum(vote.values())
+                    if share >= KLP_SUARA and b != li:
+                        known = cls[b]
+                rest = []
+                for n in mem:
+                    if conf[n] >= a.yakin and (known or top[n] != li):
+                        pred[keys[n]] = [cls[top[n]], round(float(conf[n]), 4), "klasifier"]
+                    elif known:
+                        pred[keys[n]] = [known, round(float(share), 4), "kelompok"]
+                    else:
+                        rest.append(n)
+                stat["kelompok dikenal" if known else "kelompok tak dikenal"] += 1
+                if not rest:
+                    continue
+                rest = np.array(rest)
+                best, bs = None, -1
+                for G in st["galeri"]:
+                    if ch in G["ch"]:
+                        continue                                # galeri dari chapter yang sama = orang lain
+                    ent = G["ent"][-GAL_N:]
+                    s = (0.5 * (Ec[rest] @ np.array([vec[k][0] for k in ent]).T)
+                         + 0.5 * (M[rest] @ np.array([vec[k][1] for k in ent]).T)).max(1).mean()
+                    if s > bs:
+                        best, bs = G, s
+                if best is not None and bs >= GAL_COCOK:
+                    G = best; s_ = round(float(bs), 4)
+                    G["ch"].append(ch); G["aktif"] = G["aktif"] or len(G["ch"]) >= 2
+                    stat["masuk galeri"] += 1
+                elif len(rest) >= GAL_MIN:
+                    G = {"id": len(st["galeri"]), "ent": [], "ch": [ch], "aktif": False, "nama": None}
+                    st["galeri"].append(G); s_ = 1.0
+                    stat["kandidat galeri baru"] += 1
+                else:
+                    for n in rest:
+                        pred[keys[n]] = [cls[top[n]], round(float(conf[n]), 4), "klasifier"]
+                    continue
+                for n in rest:
+                    G["ent"].append(keys[n]); vec[keys[n]] = (Ec[n], M[n])
+                    pred[keys[n]] = [None, s_, f"galeri#{G['id']}"]
+            st["chapters"].append(ch)
+        st["chapters"].sort()
+        print(f"{len(baru)} chapter, {len(boxes)} kotak | " + ", ".join(f"{k} {v}" for k, v in stat.items()))
+        ent = [k for G in st["galeri"] for k in G["ent"]]
+        np.savez(vec_path, keys=np.array(ent, dtype=str), C=np.array([vec[k][0] for k in ent] or np.zeros((0, Ec.shape[1]))),
+                 M=np.array([vec[k][1] for k in ent] or np.zeros((0, M.shape[1]))), mu_c=mu_c, mu_m=mu_m)
+    for k, v in pred.items():                                   # nama galeri terbaru (aktif / dinamai pengguna)
+        if v[2].startswith("galeri#"):
+            v[0] = nama_galeri(st["galeri"][int(v[2][7:])])
+    json.dump(st, open(st_path, "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(pred, open(out_path, "w", encoding="utf-8"), ensure_ascii=False)
+    act = [G for G in st["galeri"] if G["aktif"]]
+    print(f"{len(st['chapters'])} chapter dibaca | galeri aktif {len(act)} (dinamai {sum(bool(G['nama']) for G in act)}), "
+          f"kandidat {len(st['galeri']) - len(act)} | {len(pred)} kotak -> {out_path}")
+    print("  nama per kotak:", dict(Counter(v[2].split("#")[0] for v in pred.values())))
+    lembar_galeri(st, vec, act, sheet, csv_path)
+
+
+def lembar_galeri(st, vec, act, sheet, csv_path):
+    """lembar penamaan galeri aktif (yang belum dinamai di depan) + nama_galeri.csv."""
+    import csv, shutil, sys
+    sys.path.insert(0, ".")
+    from PIL import ImageDraw
+    import make_cards as MC
+    sheet.mkdir(parents=True, exist_ok=True)
+    if csv_path.exists() and any(r["nama"].strip() for r in csv.DictReader(open(csv_path, encoding="utf-8-sig"))):
+        shutil.copy(csv_path, csv_path.with_name(f"backup_{time.strftime('%Y%m%d_%H%M%S')}_{csv_path.name}"))
+    for f in sheet.glob("lembar_*.png"):
+        f.unlink()
+    act = sorted(act, key=lambda G: (bool(G["nama"]), G["id"]))
+    stack = {G["id"]: (np.array([vec[k][0] for k in G["ent"][-GAL_N:]]), np.array([vec[k][1] for k in G["ent"][-GAL_N:]]))
+             for G in act}
+    mirip = {}
+    for G in act:                                               # saran: galeri lain yang paling mirip (bukan chapter sama)
+        sc = []
+        for H in act:
+            if H is G or set(G["ch"]) & set(H["ch"]):
+                continue
+            (gc, gm), (hc, hm) = stack[G["id"]], stack[H["id"]]
+            S_ = 0.5 * (gc @ hc.T) + 0.5 * (gm @ hm.T)
+            sc.append((0.5 * (S_.max(1).mean() + S_.max(0).mean()), H))
+        mirip[G["id"]] = sorted(sc, key=lambda x: -x[0])[:2]
+    tampil = lambda G: "figuran" if G["nama"] == LAIN else G["nama"]
+    saran = lambda G: "; ".join(f"#{H['id']}" + (f" ({tampil(H)})" if H["nama"] else "") + f" {s:.2f}"
+                                for s, H in mirip[G["id"]])
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["galeri", "kotak_pertama", "chapter", "kotak", "mirip_dengan", "nama", "catatan"])
+        for G in act:
+            w.writerow([G["id"], G["ent"][0], ",".join(G["ch"]), len(G["ent"]), saran(G),
+                        tampil(G) or "", ""])
+    fb, fs = MC.load_font(22), MC.load_font(15)
+    TW, TH, K = 150, 200, 8
+    rows = []
+    for G in act:
+        ent = G["ent"]
+        pick = [ent[round(q * (len(ent) - 1) / (K - 1))] for q in range(K)] if len(ent) > K else ent
+        row = Image.new("RGB", (K * (TW + 6) + 6, TH + 76), "white")
+        d = ImageDraw.Draw(row)
+        nm = tampil(G) or "BELUM DINAMAI"
+        d.text((6, 4), f"#{G['id']}  {nm}  | {len(ent)} kotak, {len(G['ch'])} chapter", fill="black", font=fb)
+        d.text((6, 32), "mirip: " + (saran(G) or "-"), fill="#555", font=fs)
+        for z, k in enumerate(pick):
+            c, j, i = k.split("|")
+            p = json.loads((Path("output_speaker_vf") / f"{c}.json").read_text(encoding="utf-8"))["panels"][int(j)]
+            im = Image.open(Path("panels") / c / p["panel"]).convert("RGB")
+            x1, y1, x2, y2 = p["magi_characters"][int(i)]["box"]
+            px, py = (x2 - x1) * 0.1, (y2 - y1) * 0.1
+            im = im.crop((max(0, int(x1 - px)), max(0, int(y1 - py)), min(im.width, int(x2 + px)), min(im.height, int(y2 + py))))
+            im.thumbnail((TW, TH - 18))
+            row.paste(im, (6 + z * (TW + 6), 56))
+            d.text((6 + z * (TW + 6), 56 + TH - 16), c, fill="#666", font=fs)
+        rows.append(row)
+    PER = 6
+    for s in range(0, len(rows), PER):
+        part = rows[s:s + PER]
+        S_ = Image.new("RGB", (part[0].width, sum(r.height + 8 for r in part)), "#ccc")
+        y = 0
+        for r in part:
+            S_.paste(r, (0, y)); y += r.height + 8
+        S_.save(sheet / f"lembar_{s // PER + 1:02d}.png")
+    print(f"lembar penamaan: {len(act)} galeri ({sum(not G['nama'] for G in act)} belum dinamai), "
+          f"{(len(rows) + PER - 1) // PER} lembar -> {sheet} | isi kolom nama di {csv_path}")
 
 
 def gallery_baseline(items, classes):
@@ -269,7 +563,7 @@ def gallery_baseline(items, classes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["linear", "train", "eval", "label", "koreksi"])
+    ap.add_argument("cmd", choices=["linear", "train", "eval", "label", "koreksi", "chapter"])
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=2e-4)
@@ -279,13 +573,21 @@ def main():
     ap.add_argument("--yakin", type=float, default=0.7, help="label: di bawah ini klasifier dianggap tidak yakin")
     ap.add_argument("--katalog", action="store_true", help="label: aktifkan langkah katalog tokoh baru (eksperimen)")
     ap.add_argument("--tebakan", help="koreksi: jsonl tebakan 32B (scene_eval.py, mode seq/gold/infer)")
-    ap.add_argument("--hasil", help="koreksi: jsonl keluaran (default: <tebakan>_koreksi.jsonl)")
+    ap.add_argument("--hasil", help="koreksi: jsonl keluaran (default: <tebakan>_koreksi.jsonl); "
+                                    "chapter: json keluaran (default: assoc_data/ident_chapter.json)")
     ap.add_argument("--yakin_assoc", type=float, default=0.9, help="koreksi: keyakinan minimal model asosiasi")
+    ap.add_argument("--ch", help="chapter: chapter yang dibaca, mis. ch218-ch220,ch225")
+    ap.add_argument("--galeri_baru", default=str(D / "galeri_baru.json"), help="chapter: simpanan galeri tokoh baru")
+    ap.add_argument("--lembar", default="annotations/galeri_baru", help="chapter: folder lembar penamaan galeri")
+    ap.add_argument("--ulang", action="store_true", help="chapter: abaikan galeri/hasil tersimpan, mulai dari awal")
     a = ap.parse_args()
     global HOLD
     HOLD = tuple(a.hold.split("-")) if a.hold else None
     if a.cmd == "koreksi":
         koreksi(a)
+        return
+    if a.cmd == "chapter":
+        chapter(a)
         return
     items, classes = data()
     if a.cmd == "label":
