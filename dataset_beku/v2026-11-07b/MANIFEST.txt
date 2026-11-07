@@ -1,0 +1,34 @@
+Dataset beku Byeolisam (별이삼샵) — versi 2026-11-07b
+
+Isi:
+  dialog_final.csv  dataset final (keluaran build_final_dataset.py), satu baris per teks, urut baca
+  dibuang.csv       teks yang dikeluarkan + alasannya
+  ringkasan.txt     jumlah per tokoh / tipe
+  manual_labels.csv + koreksi_*.csv  sumber label & koreksi saat dibekukan
+  pembersihan_keputusan_ch001-ch005.csv  keputusan cek visual balon ragu ch001-005 (sudah diterapkan ke output_speaker_vf)
+
+Catatan:
+  - Sama dengan v2026-11-07 kecuali SATU koreksi: 16 baris ch058 panel 013-029 (cowok perokok bersama 하이안)
+    diubah 홍애라 -> 김광운 atas persetujuan pengguna. Bukti: dipanggil "오빠" oleh 하이안 (홍애라 perempuan),
+    dialog "피우지 말랬는데"/"그 애가?" merujuk ke 이리나, jaket hijau = seragam 유진고 ("메뚜기" di ch058),
+    rambut cocok dengan gambar referensi tokoh 김광운. Catatan baris: "dikoreksi Claude 2026-11-07 (disetujui pengguna)".
+    Backup label sebelum koreksi: annotations/backup_manual_labels_before_ch058_kwangun_20261107_194803.csv
+  - Cakupan ch001-ch217, semua balon berteks berlabel. ch200 (QnA) tetap dikeluarkan.
+  - ch173 = uji buta; jangan dipakai untuk training.
+  - Pembagian train/val/test BELUM ditetapkan.
+
+Ringkasan:
+  dataset final: 27563 teks | dibuang 4824
+  dibuang menurut alasan: {'belum dilabel': 3388, 'bukan dialog (label X)': 388, 'kredit': 226, 'kredit/judul/antarmuka': 38, 'duplikat': 573, 'dicek visual': 59, 'digabung': 152}
+  per tipe: {'ucapan': 21540, 'narasi': 1324, 'pikiran': 4486, 'tulisan': 158, 'efek_suara': 40, 'ingatan': 15}
+
+SHA-256:
+  610934bb0df514380a739dc986aa4592cae4cdf5d24f7d4d2f37dc87d7a40a84 *dialog_final.csv
+  d48300bc001fa35716f2b92156f0c45fb2a00aaa9ecaa36153e5a4ba33efc2e5 *dibuang.csv
+  2c85bb869e2c777875a678f9894f7725c3f61fa0d655f5cf2dbf88843d1fc577 *koreksi_gabung.csv
+  50e51ac8057a76f796e584b023ad090ca54bd1cd0db4c87abae5bf9e894fbeaa *koreksi_teks.csv
+  e2d3d930e84386a72045325c38626fc2d680a9d202a5bbd07a1e3a37d6d2dbf1 *koreksi_tipe.csv
+  5cbecddb1a4be8d31b028fb0f62e720ed9319e5d4d4dd3ae233fb0ccb83055c4 *koreksi_urutan.csv
+  8ed1448ddc383ce9db81cb85bd332b46532e8d3b87896a3c0c7ef9e3d11bb28b *manual_labels.csv
+  eb3084de8eaed289774eb3c958cf71c13a46e91039df1055021e9b4ca9ff6dcc *pembersihan_keputusan_ch001-ch005.csv
+  b2b76cc8b974cbf4b8a0759280de1e0b64001da95924e89b823fbb941d415951 *ringkasan.txt
