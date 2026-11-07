@@ -242,6 +242,10 @@ def main():
     ap.add_argument("--low-conf", type=float, default=0.75, help="di bawah ini ditandai needs_visual")
     ap.add_argument("--low-det-conf", type=float, default=0.45)
     ap.add_argument("--cpu-ocr", action="store_true", help="paksa PaddleOCR pakai CPU")
+    ap.add_argument("--chapters", default="",
+                    help="rentang chapter, mis. ch061-ch217 (kosong = semua subfolder)")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="proses ulang chapter yang JSON-nya sudah ada (default: dilewati)")
     args = ap.parse_args()
 
     # Validasi dulu sebelum import library berat, biar error-nya cepat muncul
@@ -257,6 +261,16 @@ def main():
         raise SystemExit(f"Folder panel tidak ada: {panels_root}")
 
     chapters = sorted(d for d in panels_root.iterdir() if d.is_dir())
+    if args.chapters:
+        lo, _, hi = args.chapters.partition("-")
+        hi = hi or lo
+        chapters = [d for d in chapters if lo <= d.name <= hi]
+    if not args.overwrite:
+        # Chapter yang sudah punya JSON dilewati: aman dihentikan lalu dijalankan lagi
+        done = [d for d in chapters if (Path(args.out) / f"{d.name}.json").exists()]
+        if done:
+            print(f"Dilewati (JSON sudah ada): {', '.join(d.name for d in done)}")
+        chapters = [d for d in chapters if d not in done]
     if not chapters:
         raise SystemExit(
             f"Tidak ada subfolder chapter di {panels_root}\n"

@@ -64,7 +64,8 @@ for f in a.claude:
     for r in csv.DictReader(open(p, encoding="utf-8-sig")):
         k = r.get("keyakinan", "").replace("tinghi", "tinggi")
         claude.setdefault(r["bubble_id"], {"usulan": r.get("usulan", ""), "keyakinan": k,
-                                           "alasan": r.get("alasan", ""), "nama_benar": r.get("nama_benar", "")})
+                                           "alasan": r.get("alasan", ""), "nama_benar": r.get("nama_benar", ""),
+                                           "tipe": r.get("tipe", "")})
 print(f"saran Claude: {len(claude)} bubble | label manual tersimpan: {len(manual)}")
 
 # tebakan Qwen3-VL-32B + LoRA adegan (scene_eval.py --mode infer, Colab) sebagai saran isian
@@ -632,7 +633,7 @@ function show(){const b=cur();updProg();if(!b){$('txt').textContent='Tidak ada b
  const sug=(c&&c.usulan)||b.q32||'';
  const mono=b.kind==='narasi'&&!m&&!b.blind?monoSuggest():'';const pre=!m&&(sug||mono);
  $('sp').value=m?m.speaker:(sug||mono);conf=m&&m.keyakinan?m.keyakinan:'tinggi';$('note').value=m?m.catatan:'';
- tipe=m&&m.tipe?m.tipe:(b.kind==='narasi'?'pikiran':'ucapan');
+ tipe=m&&m.tipe?m.tipe:(c&&c.tipe&&c.usulan===$('sp').value?c.tipe:(b.kind==='narasi'?'pikiran':'ucapan'));
  $('sp').classList.toggle('prefill',!!pre);$('prehint').textContent=pre?(c&&c.usulan?'Terisi dari saran Claude':sug?'Terisi dari tebakan Qwen 32B':'Saran: pemilik monolog paling sering di chapter ini')+' — tekan Enter kalau sudah benar, atau ganti dulu.':'';
  const q=[];const push=n=>{if(n&&!q.includes(n)&&q.length<9)q.push(n)};
  if(c&&named(c.usulan))push(c.usulan);if(named(b.q32))push(b.q32);if(named(b.json))push(b.json);b.near.forEach(push);

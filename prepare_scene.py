@@ -20,6 +20,8 @@ Eksperimen nama di kotak (v3n): resep v3 + --box-names assoc_data/ident_pred.jso
   kotak tokoh merah diberi nama tebakan pengenal ("3 박동", yakin >= 0,7; selain itu "3 ?"). Chapter latih: 20% nama
   disembunyikan dan 4% diganti nama tokoh lain supaya mirip chapter uji (uji: 29% kotak bernama, 4,6% salah; latih
   tanpa derau: 36%, 0,6%). Chapter uji: nama apa adanya. Prompt mendapat satu kalimat tambahan (classes.json box_names).
+  Hasil 8B: gold 62,0 -> 65,4%, seq 48,4 -> 58,3%, tapi lebih buruk saat nama pembicara tak tampil (jalan pintas:
+  menyalin nama). v3n2: + --strip-tanpa-nama 0.5 (separuh strip latih semua kotak "?", tetap belajar mengenali sendiri).
 Balon hasil pembersihan (clean_status: duplikat/gabungan/kredit) tidak pernah diikutkan; teks memakai koreksi_teks.csv.
 """
 import argparse, csv, json, random
@@ -132,6 +134,8 @@ def main():
     ap.add_argument("--oversample-rare", type=int, default=0, metavar="K",
                     help="adegan latih berisi tokoh dengan < K balon (seluruh label) dimasukkan 2x")
     ap.add_argument("--box-names", default="", help="ident_pred.json: nama tebakan pengenal ditulis di kotak tokoh (v3n)")
+    ap.add_argument("--strip-tanpa-nama", type=float, default=0.0,
+                    help="--box-names: peluang strip latih tanpa nama sama sekali (semua kotak '?')")
     ap.add_argument("--trainseq", action="store_true", help="tulis juga trainseq.jsonl: chapter latih dengan jendela tidak "
                     "tumpang-tindih (seperti uji), untuk tebakan scene_eval --split trainseq -> ss_memory.py")
     a = ap.parse_args()
@@ -186,6 +190,7 @@ def main():
         d = ImageDraw.Draw(im)
         y, boxes, names = 0, [], []
         r = random.Random(zlib.crc32(path.name.encode()))
+        kosong = train and a.strip_tanpa_nama > 0 and r.random() < a.strip_tanpa_nama
         for j in js:
             p = Path(a.panels) / ch / panels[j]["panel"]
             if p.exists():
@@ -193,7 +198,7 @@ def main():
             for m in panels[j].get("magi_characters", []):
                 bb = [m["box"][0], m["box"][1] + y, m["box"][2], m["box"][3] + y]
                 hit = next((k for k, g in enumerate(boxes) if ov(g, bb) > 0.8), None)
-                nm = box_name(ch, j, m["det"], train, r) if idp is not None else None
+                nm = None if idp is None else ("?", 0.0) if kosong else box_name(ch, j, m["det"], train, r)
                 if hit is None:
                     boxes.append(bb); names.append(nm)
                 elif nm and nm[1] > names[hit][1]:

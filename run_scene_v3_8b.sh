@@ -5,6 +5,7 @@
 # Latih A, latih B, lalu uji gold (A, B) dan seq (A, B). Latih ~14 jam per model.
 # Aman dijalankan ulang: latih dilanjutkan dari checkpoint, uji dilanjutkan (--resume), tahap selesai dilewati.
 # Jalankan dari root proyek:  bash run_scene_v3_8b.sh     (log: run_scene_v3_8b.log)
+#   folder lain:  bash run_scene_v3_8b.sh finetune_scene_v3n2   (C: + --strip-tanpa-nama 0.5)
 set -uo pipefail
 export PYTHONIOENCODING=utf-8
 PY=.venv-vlm/Scripts/python.exe
@@ -43,10 +44,9 @@ uji() {     # $1 = folder data, $2 = mode
   echo "uji $D $m GAGAL 3x"; return 1
 }
 
-latih finetune_scene_v3 || exit 1
-latih finetune_scene_v3n || exit 1
+DIRS=("$@"); [ ${#DIRS[@]} -eq 0 ] && DIRS=(finetune_scene_v3 finetune_scene_v3n)
+for D in "${DIRS[@]}"; do latih $D || exit 1; done
 for m in gold seq; do
-  uji finetune_scene_v3 $m
-  uji finetune_scene_v3n $m
+  for D in "${DIRS[@]}"; do uji $D $m; done
 done
 echo "selesai $(date)"

@@ -1,0 +1,37 @@
+Dataset beku Byeolisam (별이삼샵) — versi 2026-11-07
+
+Isi:
+  dialog_final.csv  dataset final (keluaran build_final_dataset.py), satu baris per teks, urut baca
+  dibuang.csv       teks yang dikeluarkan + alasannya
+  ringkasan.txt     jumlah per tokoh / tipe
+  manual_labels.csv + koreksi_*.csv  sumber label & koreksi saat dibekukan
+  pembersihan_keputusan_ch001-ch005.csv  keputusan cek visual balon ragu ch001-005 (sudah diterapkan ke output_speaker_vf)
+
+Catatan:
+  - Cakupan ch001-ch217, semua balon berteks berlabel. ch200 (QnA) tetap dikeluarkan.
+  - BARU: ch001-005 (615 teks). Diproses 2026-11-07 (pipeline_ocr -> link_speakers -> pembersihan -> pembaca kedua);
+    pembicara: saran cek visual Claude (output_check_claude/ch001-005_claude.csv), lalu diperiksa dan disimpan
+    pengguna di annotate.py (647 label; 9 dikoreksi atas persetujuan pengguna, catatan "dikoreksi Claude 2026-11-07").
+    Tokoh baru: 김하랑, 혜원.
+  - Dibanding v2026-10-28 untuk ch006-217: 3.227 baris yang dulu "Unknown" kini bernama (perbaikan 8830ede:
+    박미진, 최기량, 마한결, 안시후, 원수지, dll.), 5 tipe berubah, +1 baris (ch173_panel_040_02).
+  - ch173 = uji buta; jangan dipakai untuk training.
+  - Pembagian train/val/test BELUM ditetapkan.
+  - 'belum dilabel' di ringkasan = potongan duplikat/gabungan/kredit hasil apply_pembersihan.py dan balon tanpa teks,
+    bukan balon berteks yang terlewat dilabel.
+
+Ringkasan:
+  dataset final: 27563 teks | dibuang 4824
+  dibuang menurut alasan: {'belum dilabel': 3388, 'bukan dialog (label X)': 388, 'kredit': 226, 'kredit/judul/antarmuka': 38, 'duplikat': 573, 'dicek visual': 59, 'digabung': 152}
+  per tipe: {'ucapan': 21540, 'narasi': 1324, 'pikiran': 4486, 'tulisan': 158, 'efek_suara': 40, 'ingatan': 15}
+
+SHA-256:
+  27a4c96c2fff5e4942bb2ebc7ee84f8b0008d07f6c6b1e47e693fd186ff4da0c *dialog_final.csv
+  d48300bc001fa35716f2b92156f0c45fb2a00aaa9ecaa36153e5a4ba33efc2e5 *dibuang.csv
+  2c85bb869e2c777875a678f9894f7725c3f61fa0d655f5cf2dbf88843d1fc577 *koreksi_gabung.csv
+  50e51ac8057a76f796e584b023ad090ca54bd1cd0db4c87abae5bf9e894fbeaa *koreksi_teks.csv
+  e2d3d930e84386a72045325c38626fc2d680a9d202a5bbd07a1e3a37d6d2dbf1 *koreksi_tipe.csv
+  5cbecddb1a4be8d31b028fb0f62e720ed9319e5d4d4dd3ae233fb0ccb83055c4 *koreksi_urutan.csv
+  87801243d4710c5347852ed22532b5659a46a94a3f45b93f26095cca8de5ab0d *manual_labels.csv
+  eb3084de8eaed289774eb3c958cf71c13a46e91039df1055021e9b4ca9ff6dcc *pembersihan_keputusan_ch001-ch005.csv
+  e2a925e03dedf844339a243bb213484737e577fafe04344e9864cc688050b40b *ringkasan.txt
