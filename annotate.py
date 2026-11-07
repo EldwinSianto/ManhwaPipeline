@@ -177,7 +177,10 @@ _V = "a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i".split()
 _T = ["", "k", "k", "k", "n", "n", "n", "t", "l", "k", "m", "l", "l", "l", "p", "l", "m", "p", "p", "t", "t",
       "ng", "t", "t", "k", "t", "p", "t"]
 SURNAME = {"김": "Kim", "이": "Lee", "박": "Park", "정": "Jung", "최": "Choi", "조": "Jo", "강": "Kang", "지": "Ji",
-           "설": "Seol", "임": "Lim", "오": "Oh", "하": "Ha", "성": "Sung", "양": "Yang", "홍": "Hong"}
+           "설": "Seol", "임": "Lim", "오": "Oh", "하": "Ha", "성": "Sung", "양": "Yang", "홍": "Hong",
+           "안": "An", "권": "Kwon", "한": "Han", "마": "Ma", "신": "Shin", "송": "Song", "우": "Woo", "원": "Won",
+           "배": "Bae", "손": "Son", "장": "Jang", "윤": "Yoon", "서": "Seo", "황": "Hwang", "유": "Yoo", "문": "Moon",
+           "백": "Baek", "허": "Heo"}
 
 
 def _rr(s):
